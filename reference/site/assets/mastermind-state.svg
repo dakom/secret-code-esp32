@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 380" role="img" aria-label="Hardware wiring block diagram"><rect width="1080" height="380" rx="18" fill="#101b2b"/>
+<text x="32" y="45" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="700" font-size="24" text-anchor="start">GAME PHASES · SECRET STAYS HIDDEN</text>
+<rect x="28" y="112" width="232" height="98" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="144.0" y="149.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">SECRET ENTRY</text>
+<text x="144.0" y="176.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">codemaker input</text>
+<rect x="356" y="112" width="232" height="98" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="472.0" y="149.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">GUESS ENTRY</text>
+<text x="472.0" y="176.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">up to 10 tries</text>
+<rect x="698" y="75" width="323" height="98" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="859.5" y="112.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">WIN</text>
+<text x="859.5" y="139.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">exact = 4</text>
+<rect x="698" y="225" width="323" height="98" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="859.5" y="262.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">LOSS</text>
+<text x="859.5" y="289.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">turn 10 exhausted</text>
+<path d="M260 160 L356 160" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<text x="270" y="146" fill="#5ad4c2" font-family="system-ui,sans-serif" font-weight="400" font-size="13" text-anchor="start">hide secret</text>
+<path d="M588 144 L698 125" fill="none" stroke="#7ed1a1" stroke-width="4" stroke-linecap="round"/>
+<path d="M588 180 L698 274" fill="none" stroke="#e6777b" stroke-width="4" stroke-linecap="round"/>
+<text x="600" y="109" fill="#7ed1a1" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">correct</text>
+<text x="619" y="246" fill="#e6777b" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">out of tries</text>
+<path d="M860 323 L860 350" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M860 350 L144 350" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M144 350 L144 210" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<text x="418" y="339" fill="#e9c16c" font-family="system-ui,sans-serif" font-weight="400" font-size="13" text-anchor="start">new game resets history and secret</text>
+</svg>

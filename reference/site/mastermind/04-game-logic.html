@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="M4 · Pure C Mastermind engine Goal: Model the rules and state transitions without touching GPIO or LEDs. This is the best part to implement and test w"/><title>M4 · Pure C game engine · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item active" href="04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Mastermind · Offline handbook</div><h1>M4 · Pure C game engine</h1><p class="article-summary">M4 · Pure C Mastermind engine Goal: Model the rules and state transitions without touching GPIO or LEDs. This is the best part to implement and test w</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="mastermind/04-game-logic" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="m4--pure-c-mastermind-engine">M4 · Pure C Mastermind engine</h1>
+<p><strong>Goal:</strong> Model the rules and state transitions <strong>without touching GPIO or LEDs</strong>. This is the best part to implement and test with a regular C compiler, then reuse in ESP-IDF.</p>
+<h2 id="core-types">Core types</h2>
+<div class="code-wrap"><div class="code-label">C</div><pre><code class="lang-c">#define CODE_LEN 4
+#define MAX_GUESSES 10
+
+typedef uint8_t color_t; // Palette index; reserve a value for EMPTY
+
+typedef struct { color_t slot[CODE_LEN]; } code_t;
+typedef struct { uint8_t exact, misplaced; } score_t;
+
+typedef enum {
+    GAME_SECRET_ENTRY,
+    GAME_GUESS_ENTRY,
+    GAME_WON,
+    GAME_LOST,
+} game_phase_t;
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>Keep your input events (<code>ROTATE</code>, <code>SET</code>, <code>CANCEL</code>, <code>SUBMIT</code>) separate from these pure game rules. The UI controller translates events into mutations of draft code or focus index.</p>
+<h2 id="decide-rules-explicitly">Decide rules explicitly</h2>
+<table>
+<thead>
+<tr>
+  <th>Rule</th>
+  <th>Recommended starting value</th>
+  <th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Secret length</td>
+  <td>4</td>
+  <td>Matches 4 LED positions</td>
+</tr>
+<tr>
+  <td>Number of guesses</td>
+  <td>10</td>
+  <td>Matches physical board</td>
+</tr>
+<tr>
+  <td>Palette</td>
+  <td>6 distinct, visible colors</td>
+  <td>Easier to recognize physically</td>
+</tr>
+<tr>
+  <td>Duplicates</td>
+  <td>Allowed</td>
+  <td>Standard Mastermind complexity</td>
+</tr>
+<tr>
+  <td>Blank/empty</td>
+  <td>Allowed during editing; submit policy explicit</td>
+  <td>Avoid mixing &quot;not yet selected&quot; with intentional EMPTY</td>
+</tr>
+<tr>
+  <td>Feedback colors</td>
+  <td>Choose <code>exact</code>/<code>misplaced</code> semantics and label them</td>
+  <td>Don't rely only on color-coded meanings</td>
+</tr>
+</tbody>
+</table>
+<p>If intentional blanks are part of the <em>game rules</em>, treat EMPTY as a distinct token and decide whether it participates in match scoring; an unset draft should remain a <strong>different state</strong>.</p>
+<h2 id="correct-scoring-with-duplicates">Correct scoring with duplicates</h2>
+<p>A single naive color-membership pass will overcount duplicates. Use two passes:</p>
+<ol>
+<li>Count <strong>exact position matches</strong> and mark both positions consumed.</li>
+<li>For every unmatched guess slot, find one still-unmatched secret slot of the same value, mark it consumed, increment <strong>misplaced</strong>.</li>
+</ol>
+<p>Example with duplicates:</p>
+<div class="code-wrap"><div class="code-label">TEXT</div><pre><code class="lang-text">Secret:  R R B G
+Guess:   R B R Y
+Exact:   1   (position 1)
+Elsewhere matches: 2 (B and one remaining R)
+Feedback: exact=1, misplaced=2
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>A portable host-test implementation is included in <a href="../../examples/mastermind_score.c"><code>examples/mastermind_score.c</code></a>. That example intentionally covers <strong>non-empty, valid colors</strong> only; add blank rules separately.</p>
+<h2 id="phases-and-transitions">Phases and transitions</h2>
+<p><figure class="diagram"><img src="../assets/mastermind-state.svg" alt="Mastermind game state diagram" loading="lazy"/><figcaption>Mastermind game state diagram</figcaption></figure></p>
+<ul>
+<li><strong>SECRET_ENTRY:</strong> Edit four secret slots. On valid submit, copy secret into private state, clear/darken input lights, transition to GUESS_ENTRY.</li>
+<li><strong>GUESS_ENTRY:</strong> Change focus and draft colors with physical controls. On valid SUBMIT, score, append history row, check win/remaining attempts, reset draft.</li>
+<li><strong>GAME_WON / GAME_LOST:</strong> Show a non-disclosing result, freeze editing; require deliberate new-game action.</li>
+<li><strong>NEW GAME:</strong> Clear secret and all 10 history rows; return to secret entry. Decide how it is triggered without a dedicated button (e.g. long-press CANCEL + SUBMIT sequence), and confirm it cannot accidentally fire during editing.</li>
+</ul>
+<h2 id="rendering-contract">Rendering contract</h2>
+<p>Your renderer consumes a <strong>snapshot of game state</strong>, not button edges. A simple split is:</p>
+<div class="code-wrap"><div class="code-label">TEXT</div><pre><code class="lang-text">input → event dispatcher → game state → render 88 RGB values → led_flush()
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>This ensures the simulation can exercise the game without a physical LED strip.</p>
+<h2 id="host-tests-to-add">Host tests to add</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>All exact (<code>R,G,B,Y</code> vs identical) → <code>(4,0)</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Same four colors, all swapped → <code>(0,4)</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No overlap → <code>(0,0)</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Duplicate example above → <code>(1,2)</code>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Two guesses in sequence append two distinct history rows.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Attempt 10 failing guess ends in loss; exact guess ends in win.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Secret is hidden after entering guess mode; reset does not leak old state.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>CANCEL and EMPTY/UNSET interactions follow your chosen explicit rule.</li>
+</ul>
+<p><strong>Next:</strong> <a href="05-integration.html">Integrate it</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="03-layout-power.html"><small>Previous</small><strong>M3 · Strip layout &amp; power</strong></a>
+<a class="adjacent" href="05-integration.html"><small>Next</small><strong>M5 · Playable game</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#core-types">Core types</a>
+<a class="toc-lv2" href="#decide-rules-explicitly">Decide rules explicitly</a>
+<a class="toc-lv2" href="#correct-scoring-with-duplicates">Correct scoring with duplicates</a>
+<a class="toc-lv2" href="#phases-and-transitions">Phases and transitions</a>
+<a class="toc-lv2" href="#rendering-contract">Rendering contract</a>
+<a class="toc-lv2" href="#host-tests-to-add">Host tests to add</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

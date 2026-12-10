@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Proposed Nano pin map and wiring These are suggested allocations, not physical wires already installed. ESP-IDF uses actual GPIO numbers, not Arduino "/><title>GPIO &amp; wiring plan · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item active" href="03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Hardware · Offline handbook</div><h1>GPIO &amp; wiring plan</h1><p class="article-summary">Proposed Nano pin map and wiring These are suggested allocations, not physical wires already installed. ESP-IDF uses actual GPIO numbers, not Arduino </p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="hardware/03-pin-plan" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="proposed-nano-pin-map-and-wiring">Proposed Nano pin map and wiring</h1>
+<blockquote>
+<p>These are <strong>suggested allocations</strong>, not physical wires already installed. ESP-IDF uses actual <strong>GPIO numbers</strong>, not Arduino D-number aliases. Use this page as the plan, then update it after inspecting your actual sensor shield and encoder pinout.</p>
+</blockquote>
+<h2 id="nano-esp32-pin-aliases-you-will-need">Nano ESP32: pin aliases you will need</h2>
+<table>
+<thead>
+<tr>
+  <th>Nano label</th>
+  <th style="text-align:right">ESP32-S3 GPIO</th>
+  <th>Suggested Mastermind job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>D2</td>
+  <td style="text-align:right">5</td>
+  <td>Encoder phase A</td>
+</tr>
+<tr>
+  <td>D3</td>
+  <td style="text-align:right">6</td>
+  <td>Encoder phase B</td>
+</tr>
+<tr>
+  <td>D4</td>
+  <td style="text-align:right">7</td>
+  <td>SET button</td>
+</tr>
+<tr>
+  <td>D5</td>
+  <td style="text-align:right">8</td>
+  <td>CANCEL button</td>
+</tr>
+<tr>
+  <td>D6</td>
+  <td style="text-align:right">9</td>
+  <td>SUBMIT button</td>
+</tr>
+<tr>
+  <td>D9</td>
+  <td style="text-align:right">18</td>
+  <td>WS2812B RMT data output (to buffer)</td>
+</tr>
+<tr>
+  <td>D10</td>
+  <td style="text-align:right">21</td>
+  <td>Optional buzzer driver (not required initially)</td>
+</tr>
+<tr>
+  <td>A4 / SDA</td>
+  <td style="text-align:right">11</td>
+  <td>Qwiic I²C SDA (magnetic project)</td>
+</tr>
+<tr>
+  <td>A5 / SCL</td>
+  <td style="text-align:right">12</td>
+  <td>Qwiic I²C SCL (magnetic project)</td>
+</tr>
+<tr>
+  <td>3V3</td>
+  <td style="text-align:right">—</td>
+  <td>Qwiic 3.3 V power only</td>
+</tr>
+<tr>
+  <td>GND</td>
+  <td style="text-align:right">—</td>
+  <td>Shared reference for signals</td>
+</tr>
+</tbody>
+</table>
+<p>Other Nano mappings are in <a href="https://docs.arduino.cc/tutorials/nano-esp32/cheat-sheet/" target="_blank" rel="noopener noreferrer">the official Arduino cheat sheet</a>. <strong>Under ESP-IDF, write <code>GPIO_NUM_18</code>, not <code>9</code>, for the proposed D9 LED pin.</strong> Avoid using bootstrapping pins casually.</p>
+<h2 id="mastermind-input-wiring-concept">Mastermind input wiring (concept)</h2>
+<p>For each ordinary momentary <strong>normally-open</strong> button: connect one terminal to its assigned GPIO, the other to <strong>GND</strong>. Enable the GPIO's internal pull-up; at rest it reads HIGH and when pressed it reads LOW. Debounce in your software architecture. Confirm the actual switch terminals with a continuity test; a metal panel button may have additional LED terminals (if illuminated).</p>
+<p>For a <strong>quadrature rotary encoder</strong>, typically there are <code>A</code>, <code>B</code>, and a common (<code>C</code>/<code>GND</code>) connection. Connect A and B to their assigned GPIOs, common to ground, and use pull-ups <strong>if appropriate for the breakout's actual circuit</strong>. The illuminated encoder also has RGB-light pins; <strong>leave them disconnected initially</strong> unless its datasheet confirms their polarity and required current-limiting resistors. The input-area LEDs already convey the chosen color.</p>
+<h2 id="preferred-ws2812b-level-shifter-sn74ahct125n">Preferred WS2812B level shifter: SN74AHCT125N</h2>
+<p><figure class="diagram"><img src="../assets/buffer-wiring.svg" alt="SN74AHCT125N simplified pin wiring" loading="lazy"/><figcaption>SN74AHCT125N simplified pin wiring</figcaption></figure></p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">DIP-14 pin</th>
+  <th>Connect to</th>
+  <th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right"><strong>14 (VCC)</strong></td>
+  <td>External LED-branch <strong>+5 V</strong></td>
+  <td>IC output-power rail</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>7 (GND)</strong></td>
+  <td>Shared <strong>GND</strong></td>
+  <td>Common reference</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1 (1OE̅)</strong></td>
+  <td><strong>GND</strong></td>
+  <td>Enable first buffer (active LOW)</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2 (1A)</strong></td>
+  <td>ESP32-S3 <strong>GPIO18</strong></td>
+  <td>3.3 V data input</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>3 (1Y)</strong></td>
+  <td><strong>330 Ω series resistor → WS2812B DIN</strong></td>
+  <td>Buffered 5 V data output</td>
+</tr>
+<tr>
+  <td style="text-align:right">Across 14 and 7</td>
+  <td><strong>100 nF ceramic capacitor</strong></td>
+  <td>Local bypass/decoupling</td>
+</tr>
+</tbody>
+</table>
+<p>For unused buffers, do not leave logic inputs floating: tie their <code>A</code> inputs and <code>OE̅</code> inputs to defined levels (e.g. OE̅ HIGH to disable, A LOW). The disabled <code>Y</code> outputs can remain disconnected. If you use this permanently, a pull-up on the active OE̅ pin gives a safer powered-up disabled state before the controller is ready; the simplified prototype can use a fixed active LOW enable provided the power sequencing is controlled.</p>
+<p><strong>Do not connect the buffer's 5 V output back to an ESP32 input.</strong> The buffer only shifts the output signal going <em>toward</em> the LEDs.</p>
+<h2 id="magnetic-project-ic-wiring">Magnetic project: I²C wiring</h2>
+<p>With the Nano Qwiic shield installed and checked for a correct 3.3 V configuration, use the cable chain:</p>
+<div class="code-wrap"><div class="code-label">TEXT</div><pre><code class="lang-text">Nano ESP32 (GPIO11 SDA / GPIO12 SCL, 3V3, GND)
+   → Qwiic Shield
+   → Qwiic Mux MAIN (0x70)
+      ├─ CH0 → TMAG5273 sensor A (0x35)
+      └─ CH1 → TMAG5273 sensor B (0x35)
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>The <strong>0x35</strong> addresses are not a collision because only the selected downstream channel is enabled. Read <a href="../magnets/02-dual-mux.html">Two-sensor mux</a> for control details.</p>
+<h2 id="pin-assignment-acceptance-test">Pin-assignment acceptance test</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The code documents <strong>physical pin label plus ESP-IDF GPIO number</strong> together.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Rotary A/B and each button can be observed independently without an LED power supply.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No 5 V external wire is connected to Nano GPIOs, A4/A5, or 3V3.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>LED data passes through the AHCT125 buffer and series resistor.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Mux/sensors are powered on <strong>3.3 V</strong>, not 5 V.</li>
+</ul>
+</article><footer class="footer-pager"><a class="adjacent" href="02-power-safety.html"><small>Previous</small><strong>Power &amp; electrical safety</strong></a>
+<a class="adjacent" href="04-workflow.html"><small>Next</small><strong>Simulation &amp; agent workflow</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#nano-esp32-pin-aliases-you-will-need">Nano ESP32: pin aliases you will need</a>
+<a class="toc-lv2" href="#mastermind-input-wiring-concept">Mastermind input wiring (concept)</a>
+<a class="toc-lv2" href="#preferred-ws2812b-level-shifter-sn74ahct125n">Preferred WS2812B level shifter: SN74AHCT125N</a>
+<a class="toc-lv2" href="#magnetic-project-ic-wiring">Magnetic project: I²C wiring</a>
+<a class="toc-lv2" href="#pin-assignment-acceptance-test">Pin-assignment acceptance test</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

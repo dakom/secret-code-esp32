@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="M3 · 88-pixel layout and power injection Goal: Turn two one-meter strips into a serviceable, 10-row LED game board without hand-wiring 88 separate LED"/><title>M3 · Strip layout &amp; power · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item active" href="03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Mastermind · Offline handbook</div><h1>M3 · Strip layout &amp; power</h1><p class="article-summary">M3 · 88-pixel layout and power injection Goal: Turn two one-meter strips into a serviceable, 10-row LED game board without hand-wiring 88 separate LED</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="mastermind/03-layout-power" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="m3--88-pixel-layout-and-power-injection">M3 · 88-pixel layout and power injection</h1>
+<p><strong>Goal:</strong> Turn two one-meter strips into a serviceable, 10-row LED game board without hand-wiring 88 separate LEDs.</p>
+<h2 id="pixel-budget">Pixel budget</h2>
+<table>
+<thead>
+<tr>
+  <th>Area</th>
+  <th style="text-align:right">Rows × LEDs</th>
+  <th style="text-align:right">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Guess history</td>
+  <td style="text-align:right">10 × 4</td>
+  <td style="text-align:right">40</td>
+</tr>
+<tr>
+  <td>Feedback history</td>
+  <td style="text-align:right">10 × 4</td>
+  <td style="text-align:right">40</td>
+</tr>
+<tr>
+  <td>Focus/position indicator</td>
+  <td style="text-align:right">1 × 4</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td>Input colors/draft</td>
+  <td style="text-align:right">1 × 4</td>
+  <td style="text-align:right">4</td>
+</tr>
+<tr>
+  <td><strong>Total</strong></td>
+  <td style="text-align:right"></td>
+  <td style="text-align:right"><strong>88</strong></td>
+</tr>
+<tr>
+  <td>New stock</td>
+  <td style="text-align:right">2 × 60</td>
+  <td style="text-align:right">120</td>
+</tr>
+<tr>
+  <td>Spares</td>
+  <td style="text-align:right">120 − 88</td>
+  <td style="text-align:right"><strong>32</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="simple-cutting-strategy">Simple cutting strategy</h2>
+<p><strong>Option A (least soldering):</strong> ten <strong>eight-LED</strong> sections (guess + feedback on one contiguous strip) and two <strong>four-LED</strong> input sections. <strong>12 sections</strong> total. The gap between guess and feedback will be one regular LED pitch; the distance between history rows can be set by wire length.</p>
+<p><strong>Option B (more spacing control):</strong> twenty <strong>four-LED</strong> history sections plus two four-LED input sections. <strong>22 sections</strong> total, requiring more data/power connections but allowing a physical gap between guess and feedback.</p>
+<p>Choose <strong>before cutting</strong> based on the actual enclosure footprint. On 60 LEDs/m strips the LED centers are fixed at about <strong>16.7 mm</strong> within each uncut section. You can position entire sections where you want.</p>
+<p><figure class="diagram"><img src="../assets/led-chain.svg" alt="LED section chain" loading="lazy"/><figcaption>LED section chain</figcaption></figure></p>
+<h2 id="data-and-power-are-different-circuits">Data and power are different circuits</h2>
+<ul>
+<li><strong>Data:</strong> A single sequential chain, <code>DOUT of section A → DIN of B → DIN of C...</code>. The software maps each physical pixel index to <code>(row, column, role)</code>. <strong>Do not reconnect downstream DOUT to ESP32 GPIO.</strong></li>
+<li><strong>Power:</strong> +5V/GND distributed in parallel to <strong>several groups</strong> of sections, with short appropriately sized cables. Do not route full-board current through one long, thin strip conductor.</li>
+<li><strong>Protection:</strong> LED power is on the planned fused <strong>2 A branch</strong>. Start with roughly <strong>10% global brightness</strong> and measure current. Any increase must remain within the actual adapter, fuse, cables, and supply limits.</li>
+<li><strong>Insulation:</strong> Cover exposed copper connections with heat-shrink or proper protective enclosure material. The silicone coating on the strip will need peeling away from <strong>cut-end pads</strong>, but <strong>not</strong> from every LED.</li>
+</ul>
+<h2 id="suggested-address-map">Suggested address map</h2>
+<p>An explicit address map makes wiring errors easy to detect. One possible ordering:</p>
+<div class="code-wrap"><div class="code-label">TEXT</div><pre><code class="lang-text">Pixel 0..3:     position/focus LEDs
+Pixel 4..7:     current input-color LEDs
+Pixel 8..11:    history row 1 guess
+Pixel 12..15:   history row 1 feedback
+...
+Pixel 80..83:   history row 10 guess
+Pixel 84..87:   history row 10 feedback
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>This mapping is only valid if <strong>physical DIN/DOUT order matches</strong>. Label each segment before installation and validate <code>set_pixel(i)</code> for <strong>every</strong> index. Record changes to <code>PROJECT_STATUS.md</code> and your firmware map.</p>
+<h2 id="stepwise-assembly">Stepwise assembly</h2>
+<ol>
+<li>Sketch the board dimensions and count desired sections (A or B).</li>
+<li>Label each <strong>cut location</strong> and direction arrow using nonconductive marking tape.</li>
+<li>Cut a few sections and reconnect <strong>data plus power/ground</strong> between them.</li>
+<li>Run a single-pixel walking test, then gradually extend the chain.</li>
+<li>Add new power-feed branches after measured voltage drop/current suggests they are needed; avoid one long current path.</li>
+<li>Finish all 88 pixels, then measure current for representative gameplay screens.</li>
+</ol>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>All 88 pixels illuminate individually using a walking-pixel test.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The logical address map matches every physical position and feedback cell.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No unexpected temperature rise, flickering, or brownouts under your brightest allowed display state.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Cut-end connections are insulated and strain-relieved.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Power distribution is not carried through a solderless breadboard.</li>
+</ul>
+<p><strong>Next:</strong> <a href="04-game-logic.html">Pure C game rules</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="02-first-light.html"><small>Previous</small><strong>M2 · First RGB LEDs</strong></a>
+<a class="adjacent" href="04-game-logic.html"><small>Next</small><strong>M4 · Pure C game engine</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#pixel-budget">Pixel budget</a>
+<a class="toc-lv2" href="#simple-cutting-strategy">Simple cutting strategy</a>
+<a class="toc-lv2" href="#data-and-power-are-different-circuits">Data and power are different circuits</a>
+<a class="toc-lv2" href="#suggested-address-map">Suggested address map</a>
+<a class="toc-lv2" href="#stepwise-assembly">Stepwise assembly</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

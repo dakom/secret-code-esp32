@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Start here Two hands-on ESP32-S3 projects, one local field guide. This is a working handbook, not a finished-firmware drop. You write and iterate on t"/><title>Start here · ESP32 Lab</title><link rel="stylesheet" href="assets/site.css"/><script>window.LAB_BASE="."</script><script src="assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="./index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item active" href="00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Start · Offline handbook</div><h1>Start here</h1><p class="article-summary">Start here Two hands-on ESP32-S3 projects, one local field guide. This is a working handbook, not a finished-firmware drop. You write and iterate on t</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="00-start-here" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="start-here">Start here</h1>
+<blockquote>
+<p><strong>Two hands-on ESP32-S3 projects, one local field guide.</strong> This is a working handbook, not a finished-firmware drop. You write and iterate on the code in your own repositories; this site provides the decisions, wiring approach, milestones, checks, and reference material.</p>
+</blockquote>
+<h2 id="your-actual-starting-point">Your actual starting point</h2>
+<ul>
+<li><strong>Already done:</strong> You have a working Arduino Nano ESP32 / ESP32-S3 toolchain, can flash it, and can simulate in <strong>your own SimulIDE fork</strong>. Do not redo initial installation just to follow these chapters.</li>
+<li><strong>Hardware arrived:</strong> The 4project parts and the Mouser SN74AHCT125N buffer were ordered and you have reported that everything has arrived. Exact individual contents should still be checked against <a href="hardware/01-inventory.html">the inventory</a>.</li>
+<li><strong>Language:</strong> Prefer embedded <strong>C and ESP-IDF</strong>. Retain your own callbacks, timers, event dispatch, and interrupt abstractions where they fit. You do not have to adopt an application-level FreeRTOS architecture merely because ESP-IDF uses it underneath.</li>
+<li><strong>Two independent project tracks:</strong> <a href="mastermind/00-project.html">Physical Mastermind</a> and <a href="magnets/00-project.html">Dual 3D magnetic sensors</a>. They can share techniques, but each should have its own code and clear milestones.</li>
+</ul>
+<h2 id="choose-a-path">Choose a path</h2>
+<table>
+<thead>
+<tr>
+  <th>Project</th>
+  <th>First useful milestone</th>
+  <th>Destination</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="mastermind/00-project.html">Mastermind</a></td>
+  <td>Read the rotary encoder and three buttons correctly</td>
+  <td>Tactile two-player electronic game, 10 attempts, RGB LED history, no screen</td>
+</tr>
+<tr>
+  <td><a href="magnets/00-project.html">Magnetic sensors</a></td>
+  <td>Read one TMAG5273 over Qwiic I²C</td>
+  <td>Two sensors through an eight-channel mux, calibrated measurements, then an application you define</td>
+</tr>
+</tbody>
+</table>
+<h2 id="recommended-working-order">Recommended working order</h2>
+<ol>
+<li>Open <a href="hardware/01-inventory.html">Inventory and provenance</a>, identify the actual parts on your desk, and tick off physical quantities.</li>
+<li>Read <a href="hardware/02-power-safety.html">Power and safety</a> before energizing LED strips or soldering board power connections.</li>
+<li>Use <a href="hardware/03-pin-plan.html">Pin plan and wiring</a> as a <strong>proposed mapping</strong>, not an immutable schematic.</li>
+<li>Choose a project path above. Complete its milestones in order, using the acceptance test at the end of every page.</li>
+<li>Have your local coding agent read <code>reference/AGENTS.md</code> and <code>reference/PROJECT_STATUS.md</code>, then point it at <em>your</em> actual repository.</li>
+</ol>
+<h2 id="how-to-use-this-with-codex-or-claude">How to use this with Codex or Claude</h2>
+<p>The <code>reference/site/</code> directory holds every page as plain, hand-editable HTML. The file names are stable and are suitable for linking from <code>CLAUDE.md</code>, <code>AGENTS.md</code>, or commit messages.</p>
+<p>Copy this instruction into a local coding-agent conversation:</p>
+<div class="code-wrap"><div class="code-label">TEXT</div><pre><code class="lang-text">Read reference/AGENTS.md, reference/PROJECT_STATUS.md,
+and the relevant project pages under reference/site/.
+Inspect my existing code before proposing edits. Work on the next
+unfinished milestone, make a minimal change, build/test it, then
+update PROJECT_STATUS.md with evidence and what is still unknown.
+Do not replace my callback/event architecture unless we discuss it.
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<h2 id="how-status-works">How status works</h2>
+<p>Each project page ends with concrete <strong>done criteria</strong>. The website also has a browser-local completion toggle, but that toggle does not modify any files or synchronize with git. <strong><code>PROJECT_STATUS.md</code> is the durable, agent-readable progress record.</strong></p>
+<h2 id="what-this-guide-deliberately-does-not-assume">What this guide deliberately does not assume</h2>
+<ul>
+<li>It doesn't assume either project's code already exists.</li>
+<li>It doesn't assume a specific magnet-driven finished product: only the two-sensor learning setup is established.</li>
+<li>It doesn't assume that every item in the original order arrived exactly as listed. Inventory sources are labeled.</li>
+<li>It doesn't include a general ESP-IDF installation or debugging tutorial because your setup is already working.</li>
+</ul>
+</article><footer class="footer-pager"><a class="adjacent" href="hardware/01-inventory.html"><small>Next</small><strong>Inventory &amp; purchased parts</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#your-actual-starting-point">Your actual starting point</a>
+<a class="toc-lv2" href="#choose-a-path">Choose a path</a>
+<a class="toc-lv2" href="#recommended-working-order">Recommended working order</a>
+<a class="toc-lv2" href="#how-to-use-this-with-codex-or-claude">How to use this with Codex or Claude</a>
+<a class="toc-lv2" href="#how-status-works">How status works</a>
+<a class="toc-lv2" href="#what-this-guide-deliberately-does-not-assume">What this guide deliberately does not assume</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

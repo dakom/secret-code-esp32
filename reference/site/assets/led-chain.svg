@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 470" role="img" aria-label="Hardware wiring block diagram"><rect width="1090" height="470" rx="18" fill="#101b2b"/>
+<text x="35" y="49" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="700" font-size="23" text-anchor="start">LED SECTIONS · DATA SERIAL, POWER PARALLEL</text>
+<rect x="30" y="100" width="195" height="75" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="127.5" y="125.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Nano + AHCT125</text>
+<text x="127.5" y="152.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">One buffered data output</text>
+<rect x="315" y="103" width="230" height="86" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="430.0" y="134.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Input 4 + 4</text>
+<text x="430.0" y="161.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">DOUT → DIN</text>
+<circle cx="352" cy="163" r="10" fill="#70b8ff" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="401" cy="163" r="10" fill="#5ad4c2" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="450" cy="163" r="10" fill="#e9c16c" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="499" cy="163" r="10" fill="#f296bc" stroke="#dfedff" stroke-width="1.4"/>
+<rect x="610" y="103" width="230" height="86" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="725.0" y="134.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">History row 01</text>
+<text x="725.0" y="161.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">DOUT → DIN</text>
+<circle cx="647" cy="163" r="10" fill="#70b8ff" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="696" cy="163" r="10" fill="#5ad4c2" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="745" cy="163" r="10" fill="#e9c16c" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="794" cy="163" r="10" fill="#f296bc" stroke="#dfedff" stroke-width="1.4"/>
+<rect x="610" y="265" width="230" height="86" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="725.0" y="296.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">History row 02</text>
+<text x="725.0" y="323.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">DOUT → DIN</text>
+<circle cx="647" cy="325" r="10" fill="#70b8ff" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="696" cy="325" r="10" fill="#5ad4c2" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="745" cy="325" r="10" fill="#e9c16c" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="794" cy="325" r="10" fill="#f296bc" stroke="#dfedff" stroke-width="1.4"/>
+<rect x="315" y="265" width="230" height="86" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="430.0" y="296.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">... to row 10</text>
+<text x="430.0" y="323.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">DOUT → DIN</text>
+<circle cx="352" cy="325" r="10" fill="#70b8ff" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="401" cy="325" r="10" fill="#5ad4c2" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="450" cy="325" r="10" fill="#e9c16c" stroke="#dfedff" stroke-width="1.4"/>
+<circle cx="499" cy="325" r="10" fill="#f296bc" stroke="#dfedff" stroke-width="1.4"/>
+<path d="M225 143 L315 143" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<path d="M545 143 L610 143" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<path d="M725 189 L725 265" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<path d="M610 308 L545 308" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<rect x="30" y="267" width="195" height="82" rx="13" fill="#303624" stroke="#e9c16c" stroke-width="2"/>
+<text x="127.5" y="296.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">5V / GND distributor</text>
+<text x="127.5" y="323.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Fused LED branch</text>
+<path d="M225 305 L410 189" fill="none" stroke="#e9c16c" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"/>
+<path d="M225 305 L705 189" fill="none" stroke="#e9c16c" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"/>
+<path d="M225 305 L705 351" fill="none" stroke="#e9c16c" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"/>
+<path d="M225 305 L410 351" fill="none" stroke="#e9c16c" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"/>
+<text x="29" y="435" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="400" font-size="14" text-anchor="start">Green = data direction   ·   Gold dashed = distributed +5V/GND bundles   ·   segment geometry is conceptual</text>
+</svg>

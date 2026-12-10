@@ -1,0 +1,99 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="M5 · Make the game playable Goal: Run a complete two-player game on the real controls and 88-pixel board, without a computer or a touchscreen. Integra"/><title>M5 · Playable game · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item active" href="05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Mastermind · Offline handbook</div><h1>M5 · Playable game</h1><p class="article-summary">M5 · Make the game playable Goal: Run a complete two-player game on the real controls and 88-pixel board, without a computer or a touchscreen. Integra</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="mastermind/05-integration" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="m5--make-the-game-playable">M5 · Make the game playable</h1>
+<p><strong>Goal:</strong> Run a complete two-player game on the real controls and 88-pixel board, without a computer or a touchscreen.</p>
+<h2 id="integration-sequence">Integration sequence</h2>
+<ol>
+<li>Connect your <strong>input module</strong> from M1 and <strong>renderer</strong> from M2/M3 to the <strong>pure game state</strong> from M4.</li>
+<li>Implement color selection as <strong>one detent = one palette step</strong>, independent of whether the user turns slowly or rapidly.</li>
+<li>Map <strong>SET</strong> to confirm/focus-next, <strong>CANCEL</strong> to backtrack/clear, and <strong>SUBMIT</strong> to validate/commit.</li>
+<li>During codemaker entry, prevent secret disclosure <strong>before</strong> passing the controller to the codebreaker; clear input LEDs for a privacy transition.</li>
+<li>On each guess, write exactly four colored history LEDs and four feedback LEDs, preserving previous rows.</li>
+<li>Handle wins, attempt exhaustion, and starting a new game using a deliberate input combination.</li>
+<li>Test complete gameplay <strong>with two people</strong>, not just automated unit tests.</li>
+</ol>
+<h2 id="rendering-rules">Rendering rules</h2>
+<table>
+<thead>
+<tr>
+  <th>UI element</th>
+  <th>During editing</th>
+  <th>After submission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Focus row (4 LEDs)</td>
+  <td>One LED highlights focused position</td>
+  <td>Repositions to next draft</td>
+</tr>
+<tr>
+  <td>Draft-color row (4 LEDs)</td>
+  <td>Shows tentative color, dark for unset</td>
+  <td>Clears for new turn</td>
+</tr>
+<tr>
+  <td>History guess LEDs</td>
+  <td>Previous rows preserved</td>
+  <td>Current guess copied into row</td>
+</tr>
+<tr>
+  <td>Feedback LEDs</td>
+  <td>Previous rows preserved</td>
+  <td>Exact/misplaced count encoded with agreed colors</td>
+</tr>
+<tr>
+  <td>Encoder RGB ring</td>
+  <td>Optional only</td>
+  <td>Optional only</td>
+</tr>
+</tbody>
+</table>
+<p>For feedback, choose an exact/misplaced visual mapping (traditional black/white pegs are harder to represent with unlit LEDs; a labeled red/white mapping may be clearer). Make the mapping a small constant and explain it in the enclosure legend.</p>
+<h2 id="edge-cases">Edge cases</h2>
+<ul>
+<li>Input submitted before every slot has an intentional value.</li>
+<li>Deliberate EMPTY selected in a slot, if allowed.</li>
+<li>Accidental double-press of SUBMIT from mechanical bounce.</li>
+<li>Encoder changes while SET/CANCEL is being processed.</li>
+<li>Power cycle halfway through a game: default can be a clean reset; optional NVS persistence is a separate enhancement.</li>
+<li>LEDs revealing secret during phase transition.</li>
+<li>Wi-Fi unavailable: game must remain functional.</li>
+</ul>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Codemaker inputs a four-color secret and can hand over without showing it.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Codebreaker completes a game within ten attempts.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Scoring with duplicates matches host-tested logic.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Buttons/encoder still respond correctly with LED updates running.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>A new game reliably resets every LED and counter.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Power draw stays below the LED branch's measured safe operating limit.</li>
+</ul>
+<p><strong>Next:</strong> <a href="06-enclosure.html">Make it a physical product</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="04-game-logic.html"><small>Previous</small><strong>M4 · Pure C game engine</strong></a>
+<a class="adjacent" href="06-enclosure.html"><small>Next</small><strong>M6 · Enclosure</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#integration-sequence">Integration sequence</a>
+<a class="toc-lv2" href="#rendering-rules">Rendering rules</a>
+<a class="toc-lv2" href="#edge-cases">Edge cases</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

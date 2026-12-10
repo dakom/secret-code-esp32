@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Power and safety: read before wiring The Nano ESP32 uses 3.3 V GPIO, while the WS2812B strips use 5 V power and prefer a 5 V data-high signal. The pow"/><title>Power &amp; electrical safety · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item active" href="02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Hardware · Offline handbook</div><h1>Power &amp; electrical safety</h1><p class="article-summary">Power and safety: read before wiring The Nano ESP32 uses 3.3 V GPIO, while the WS2812B strips use 5 V power and prefer a 5 V data-high signal. The pow</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="hardware/02-power-safety" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="power-and-safety-read-before-wiring">Power and safety: read before wiring</h1>
+<p>The Nano ESP32 uses <strong>3.3 V GPIO</strong>, while the WS2812B strips use <strong>5 V power</strong> and prefer a <strong>5 V data-high signal</strong>. The power bank is a <em>source of 5 V electrical energy</em>; the ESP32 transmits <em>information</em> with a comparatively tiny current. These jobs should not be confused.</p>
+<h2 id="mastermind-power-topology">Mastermind power topology</h2>
+<p><figure class="diagram"><img src="../assets/mastermind-topology.svg" alt="Mastermind power, data, and controls block diagram" loading="lazy"/><figcaption>Mastermind power, data, and controls block diagram</figcaption></figure></p>
+<ol>
+<li><strong>USB-C port A:</strong> Powers the Nano ESP32 through its USB-C connector.</li>
+<li><strong>USB-C port B:</strong> Powers the 5 V WS2812B LED branch, through the Pololu USB-C breakout, <strong>2 A fuse</strong>, and wired distribution points.</li>
+<li><strong>Common GND:</strong> A ground wire joins ESP32 GND, SN74AHCT125N GND, and the LED branch GND.</li>
+<li><strong>Data:</strong> One ESP32 GPIO goes to the buffer input; its 5 V output, via a <strong>330 Ω resistor near the first pixel</strong>, goes to the first LED strip's <strong>DIN</strong>.</li>
+<li><strong>The SN74AHCT125N VCC pin takes 5 V</strong>, with a <strong>100 nF bypass capacitor</strong> across the IC's VCC/GND close to the pins. Never put 5 V on an ESP32 GPIO or its 3V3 pin.</li>
+</ol>
+<h2 id="constraints-that-matter">Constraints that matter</h2>
+<table>
+<thead>
+<tr>
+  <th>Fact</th>
+  <th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>RGB LEDs may draw up to ~60 mA <strong>each</strong> on full white</td>
+  <td>88 × 0.06 A ≈ <strong>5.28 A</strong> theoretical maximum, so full-white is outside our 2 A LED branch</td>
+</tr>
+<tr>
+  <td>The LED branch is fused at <strong>2 A</strong></td>
+  <td>Set a conservative initial global brightness limit, e.g. 10%, then <strong>measure the actual current</strong> before increasing</td>
+</tr>
+<tr>
+  <td>USB-C power bank is capable of other voltages in PD mode</td>
+  <td>The breakout must supply <strong>5 V VBUS only</strong>; verify with a multimeter before connecting LEDs</td>
+</tr>
+<tr>
+  <td>5 V and GND are shared among strip sections</td>
+  <td>Inject power into <strong>groups</strong> of sections; do not make the first strip's thin copper carry the entire board current</td>
+</tr>
+<tr>
+  <td>Arduino Nano ESP32 is 3.3 V logic</td>
+  <td>Never connect LED 5 V directly to Nano GPIOs; buffer only the <strong>data direction toward LEDs</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A software brightness limit does not replace an electrical fuse, and a fuse does not replace current budgeting. In particular, <strong>do not use a breadboard or small Dupont jumpers for the main 2 A LED feed.</strong> Use short, properly insulated stranded wire and soldered/terminal connections sized for the branch current.</p>
+<h2 id="first-power-up-procedure">First power-up procedure</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><strong>Unplug both USB outputs before wiring.</strong> Inspect for stray strands, shorts, and reversed capacitor polarity.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Wire the breakout and <strong>fused</strong> LED power branch with <strong>no LED strip connected</strong>. Confirm polarity and approximately <strong>5 V</strong> using a meter.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>With power disconnected, wire the bulk capacitor across +5V and GND at the first power-injection area. <strong>Electrolytic capacitors are polarized</strong>: stripe marks negative.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Power a <strong>small test section</strong> first. Use a low brightness and start with a single solid color.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Confirm the controller and LED grounds are joined, but <strong>do not tie the two USB port +5V rails together</strong>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Check current draw and temperature under the intended display pattern before extending to many LEDs.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Add additional power injection points before expanding to the full board.</li>
+</ul>
+<h2 id="power-sequencing">Power sequencing</h2>
+<p>With separate controller and pixel power paths, avoid driving the LED data pin before the LED-side 5 V rail is ready. An easy firmware approach is to keep LED output inactive until the power circuit is connected and stable. Ground should be established first when making connections to a powered circuit; best practice is to <strong>turn everything off before plugging/replugging the strip</strong>.</p>
+<h2 id="useful-electrical-numbers">Useful electrical numbers</h2>
+<ul>
+<li>5 V × 2 A = <strong>10 W</strong> maximum branch design.</li>
+<li>88 pixels, assuming 60 mA full white: <strong>5.28 A</strong>, so full-white must remain prohibited unless the entire power design is deliberately upgraded.</li>
+<li>A 1,000 µF 16 V capacitor across LED 5V/GND can buffer transients; it is <strong>not</strong> a substitute for power injection.</li>
+<li>A 330 Ω <strong>series resistor on LED data</strong>, not on the 5 V power rail, helps suppress ringing and spikes.</li>
+</ul>
+<h2 id="what-about-the-magnetic-sensors">What about the magnetic sensors?</h2>
+<p>They are a <strong>separate 3.3 V Qwiic project</strong>. Connect them via the Nano/Qwiic shield, not the 5 V LED power distribution. Never feed 5 V to TMAG5273 signal or supply pins. The 1-inch magnet may have a conductive metal surface: keep it away from exposed electrical contacts and move it gradually, not directly against the IC.</p>
+<h2 id="reference">Reference</h2>
+<ul>
+<li><a href="https://learn.adafruit.com/adafruit-neopixel-uberguide?view=all" target="_blank" rel="noopener noreferrer">Adafruit NeoPixel best practices</a></li>
+<li><a href="https://store.arduino.cc/products/nano-esp32" target="_blank" rel="noopener noreferrer">Arduino Nano ESP32 board specifications</a></li>
+<li><a href="https://www.ti.com/product/SN74AHCT125/part-details/SN74AHCT125N" target="_blank" rel="noopener noreferrer">TI SN74AHCT125 product information</a></li>
+</ul>
+<p><strong>Done when:</strong> You can explain every conductor in the power/data diagram and have measured <strong>5 V with correct polarity</strong> at the fused LED distribution output <strong>before</strong> connecting a full strip.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="01-inventory.html"><small>Previous</small><strong>Inventory &amp; purchased parts</strong></a>
+<a class="adjacent" href="03-pin-plan.html"><small>Next</small><strong>GPIO &amp; wiring plan</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#mastermind-power-topology">Mastermind power topology</a>
+<a class="toc-lv2" href="#constraints-that-matter">Constraints that matter</a>
+<a class="toc-lv2" href="#first-power-up-procedure">First power-up procedure</a>
+<a class="toc-lv2" href="#power-sequencing">Power sequencing</a>
+<a class="toc-lv2" href="#useful-electrical-numbers">Useful electrical numbers</a>
+<a class="toc-lv2" href="#what-about-the-magnetic-sensors">What about the magnetic sensors?</a>
+<a class="toc-lv2" href="#reference">Reference</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

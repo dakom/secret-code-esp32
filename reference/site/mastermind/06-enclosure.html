@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="M6 · Enclosure and physical finishing Goal: Move from working electronics to something that feels like a real Mastermind board game. Design constraint"/><title>M6 · Enclosure · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item active" href="06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Mastermind · Offline handbook</div><h1>M6 · Enclosure</h1><p class="article-summary">M6 · Enclosure and physical finishing Goal: Move from working electronics to something that feels like a real Mastermind board game. Design constraint</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="mastermind/06-enclosure" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="m6--enclosure-and-physical-finishing">M6 · Enclosure and physical finishing</h1>
+<p><strong>Goal:</strong> Move from working electronics to something that feels like a <strong>real Mastermind board game</strong>.</p>
+<h2 id="design-constraints-we-have-already-chosen">Design constraints we have already chosen</h2>
+<ul>
+<li>All interactions are <strong>tactile</strong>: rotary knob and three physical buttons.</li>
+<li>Ten history rows with large, readable guess positions and visually smaller feedback pegs.</li>
+<li>A separate physical input area for position focus and draft colors.</li>
+<li>Internal USB power cables or an accessible power-bank compartment; no exposed board or live metal power distribution.</li>
+<li>No touch display or mobile app requirement.</li>
+</ul>
+<h2 id="sizing-from-real-led-strips">Sizing from real LED strips</h2>
+<p>At <strong>60 LEDs/meter</strong>, adjacent pixel centers are ~<strong>16.7 mm</strong> apart <strong>within a connected section</strong>. Choose layout A (ten eight-LED sections) or B (twenty four-LED sections) in <a href="03-layout-power.html">M3</a>. You can vary distances <strong>between cut sections</strong>, not slide LEDs along a strip.</p>
+<h2 id="suggested-fabrication-order">Suggested fabrication order</h2>
+<ol>
+<li>Prototype a single row with cardboard or scrap plastic: 4 guess lenses + 4 feedback lenses.</li>
+<li>Test diffuser materials over <strong>actual lit LEDs</strong>. A frosted translucent lens is more peg-like than bare white PCB squares.</li>
+<li>Decide row labels, orientation, and the distance between guess and feedback areas.</li>
+<li>Build a removable back or hatch for servicing the strips and wires.</li>
+<li>Add strain relief for the USB power wiring and any detachable board connector.</li>
+<li>Mount rotary and buttons with enough spacing to use comfortably by two players.</li>
+<li>Test the final case under its highest intended brightness for heat and power behavior.</li>
+</ol>
+<h2 id="maintenance-plan">Maintenance plan</h2>
+<ul>
+<li>Photograph the strip order and label connectors; record index-to-position mapping in the repository.</li>
+<li>Keep spare pixels from the two purchased strips.</li>
+<li>Make the controller accessible without unsoldering the complete LED board.</li>
+<li>Preserve the exact wiring diagram and fuse rating in the project repo.</li>
+</ul>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Any player can understand the controls and feedback without reading firmware.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No exposed conductive connections or loose wires.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Diffusers do not create ambiguous colors at normal indoor lighting.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Power-bank replacement/charging and software flashing remain convenient.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Full game completed twice with enclosure closed.</li>
+</ul>
+<p><strong>Afterward:</strong> Optional non-essential additions include onboard NVS high scores, a sound effect from one of your passive buzzers (after checking its drive requirements), and optional Wi-Fi telemetry. None should delay the physical game.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="05-integration.html"><small>Previous</small><strong>M5 · Playable game</strong></a>
+<a class="adjacent" href="../magnets/00-project.html"><small>Next</small><strong>Magnetic project overview</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#design-constraints-we-have-already-chosen">Design constraints we have already chosen</a>
+<a class="toc-lv2" href="#sizing-from-real-led-strips">Sizing from real LED strips</a>
+<a class="toc-lv2" href="#suggested-fabrication-order">Suggested fabrication order</a>
+<a class="toc-lv2" href="#maintenance-plan">Maintenance plan</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

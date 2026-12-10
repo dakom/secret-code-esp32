@@ -1,0 +1,241 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Every part bought or already on hand for both projects, with part numbers, store links and what each is for."/><title>Inventory &amp; purchased parts · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item active" href="01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Hardware · Offline handbook</div><h1>Inventory &amp; purchased parts</h1><p class="article-summary">Every part bought or already on hand for both projects, with part numbers, store links and what each is for.</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="hardware/01-inventory" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="full-parts-inventory">Full parts inventory</h1>
+<blockquote>
+<p><strong>Provenance matters.</strong> This list is compiled from the original 4project order, a later supplementary 4project order, a separate Mouser order, and hardware already on hand. It is <strong>not</strong> a scanned packing slip, so verify the pieces on your desk.</p>
+</blockquote>
+<h2 id="original-4project-order">Original 4project order</h2>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">Qty</th>
+  <th>Item</th>
+  <th>Part / product</th>
+  <th>Intended use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td><a href="https://www.4project.co.il/product/arduino-nano-esp32" target="_blank" rel="noopener noreferrer">Arduino Nano ESP32 (no headers)</a></td>
+  <td>ABX00092 / 4P-1013807</td>
+  <td>One board per project</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td><a href="https://www.4project.co.il/product/sparkfun-qwiic-shield-for-arduino-nano" target="_blank" rel="noopener noreferrer">SparkFun Qwiic Shield for Arduino Nano</a></td>
+  <td>DEV-16789</td>
+  <td>Magnetic project + spare/other project</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td><a href="https://www.sparkfun.com/sparkfun-linear-3d-hall-effect-sensor-tmag5273-qwiic.html" target="_blank" rel="noopener noreferrer">SparkFun Qwiic TMAG5273 3D Hall sensor</a></td>
+  <td>SEN-23880</td>
+  <td>Measure magnetic field XYZ</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.sparkfun.com/sparkfun-qwiic-mux-breakout-8-channel-tca9548a.html" target="_blank" rel="noopener noreferrer">SparkFun eight-channel Qwiic multiplexer</a></td>
+  <td>BOB-16784</td>
+  <td>Isolate same-address sensors</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>3</strong></td>
+  <td>Qwiic JST-SH 4-pin cable, <strong>16 cm</strong></td>
+  <td>4P-7205</td>
+  <td>Short sensor/mux connections</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td>Qwiic JST-SH 4-pin cable, <strong>63 cm</strong></td>
+  <td>4P-7208</td>
+  <td>Long sensor connections</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td>Round magnet, <strong>1 inch</strong></td>
+  <td>4P-5487</td>
+  <td>Magnetic-field experiments</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td>Passive buzzer, 9 mm, ~2731 Hz nominal</td>
+  <td>4P-5218</td>
+  <td>Optional feedback/sound</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>10</strong></td>
+  <td>220 Ω ¼ W resistor</td>
+  <td>4P-30</td>
+  <td>General electronics, experiments</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td>1×40 male 2.54 mm header strip</td>
+  <td>4P-354</td>
+  <td>Header stock</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td>1×40 female header strip, 5.7 mm</td>
+  <td>4P-5649</td>
+  <td>Header stock</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td>Double-sided 60×80 mm prototyping PCB</td>
+  <td>4P-5262</td>
+  <td>Permanent assembly</td>
+</tr>
+</tbody>
+</table>
+<h2 id="selected-for-the-mastermind-supplement">Selected for the Mastermind supplement</h2>
+<p>These items were added later for the Mastermind build. A substitute for the original <strong>out-of-stock flat 16 mm button</strong> was chosen; check the physical part delivered.</p>
+<table>
+<thead>
+<tr>
+  <th style="text-align:right">Target qty</th>
+  <th>Item</th>
+  <th>Notes / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td style="text-align:right"><strong>2 × 1m</strong></td>
+  <td><a href="https://www.4project.co.il/product/addressable-rgb-60-led-strip-5v-1m-ws2812b" target="_blank" rel="noopener noreferrer">5V WS2812B strip, 60 LEDs/m</a></td>
+  <td>120 pixels available; project requires 88</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/quadrature-encoder-24-steps-rgb" target="_blank" rel="noopener noreferrer">24-detent RGB illuminated rotary encoder</a></td>
+  <td>Encoder rotation; RGB illumination optional initially</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/6049" target="_blank" rel="noopener noreferrer">Matching rotary breakout</a></td>
+  <td>Verify header labeling before wiring</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/1493" target="_blank" rel="noopener noreferrer">Transparent rotary knob</a></td>
+  <td>Fits encoder shaft</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>3</strong></td>
+  <td><a href="https://www.4project.co.il/product/16mm-metal-pushbutton-momentary-terminals-round" target="_blank" rel="noopener noreferrer">16 mm momentary pushbutton, rounded replacement</a></td>
+  <td>SET / CANCEL / SUBMIT; exact delivered style should be checked</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>10</strong></td>
+  <td><a href="https://www.4project.co.il/product/resistor-330-ohm-0.25w-pth" target="_blank" rel="noopener noreferrer">330 Ω ¼ W resistors</a></td>
+  <td>LED data resistor; earlier cart had 220 Ω too</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/pololu-usb-c-female-connector-breakout-board" target="_blank" rel="noopener noreferrer">Pololu USB-C female 5V power breakout</a></td>
+  <td>LED branch from USB-C power bank</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td><a href="https://www.4project.co.il/product/usb-type-c-cable-100w-1meter" target="_blank" rel="noopener noreferrer">USB-C ↔ USB-C, 1m</a></td>
+  <td>Nano + breakout power connections</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>4</strong></td>
+  <td><a href="https://www.4project.co.il/product/2.54mm-2pin-terminal-connector" target="_blank" rel="noopener noreferrer">2-pin PCB screw terminals, 2.54 mm</a></td>
+  <td>Board-level power connections</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/5x20mm-line-fuse-holder-wires-with-spring" target="_blank" rel="noopener noreferrer">5×20 mm inline fuse holder</a></td>
+  <td>LED power branch</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>2</strong></td>
+  <td><a href="https://www.4project.co.il/product/2a-250v-glass-fuse-5x20mm-fast" target="_blank" rel="noopener noreferrer">2 A fast fuses, 5×20 mm</a></td>
+  <td>One installed, one spare; verify rating</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/electrolytic-capacitor-1000uf-16v" target="_blank" rel="noopener noreferrer">1000 µF 16V electrolytic capacitor</a></td>
+  <td>Bulk LED power buffering; observe polarity</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>5</strong></td>
+  <td><a href="https://www.4project.co.il/product/ceramic-capacitor-100nf-50v" target="_blank" rel="noopener noreferrer">100 nF ceramic capacitors</a></td>
+  <td>Buffer IC local decoupling and spares</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/dupont-cable-40p-20cm-male-female" target="_blank" rel="noopener noreferrer">40 M/F Dupont jumper set</a></td>
+  <td>Prototyping only</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/breadboard-400-points-white" target="_blank" rel="noopener noreferrer">400-point breadboard</a></td>
+  <td>Low-current prototypes; <strong>not</strong> LED power distribution</td>
+</tr>
+<tr>
+  <td style="text-align:right"><strong>1</strong></td>
+  <td><a href="https://www.4project.co.il/product/294760" target="_blank" rel="noopener noreferrer">Heat-shrink assortment</a></td>
+  <td>Insulate soldered joints</td>
+</tr>
+<tr>
+  <td style="text-align:right">Optional</td>
+  <td><a href="https://www.4project.co.il/product/flat-cable-40-color-wires-1m" target="_blank" rel="noopener noreferrer">Colored ribbon wiring</a></td>
+  <td>Can skip when using existing colored AWG22 wire</td>
+</tr>
+</tbody>
+</table>
+<h2 id="separate-mouser-order">Separate Mouser order</h2>
+<ul>
+<li><strong><a href="https://www.mouser.co.il/en/ProductDetail/Texas-Instruments/SN74AHCT125N" target="_blank" rel="noopener noreferrer">Texas Instruments SN74AHCT125N</a></strong>, 14-pin DIP non-inverting buffer — correct preferred ESP32 3.3V → 5V LED data conversion. <strong>Check the actual quantity received</strong>; the recommendation was 2–3 chips.</li>
+<li><strong>Do not substitute a 74LS125</strong>; it is not the chip in this design. An SN74HCT14N alternative would require two inverter stages and is not part of the chosen setup either.</li>
+</ul>
+<h2 id="hardware-already-on-hand">Hardware already on hand</h2>
+<ul>
+<li>Assorted <strong>AWG22 stranded wire</strong> in red, black, yellow, green, blue, and white; and <strong>red AWG30 stranded wire</strong> (Pololu #2602). Use AWG22 for short fused LED power branches, AWG30 for low-current signals.</li>
+<li><strong>Sn63/Pb37 rosin-core solder</strong> (AIM, ~0.81 mm), plus another Mechanic spool. You don't need to purchase additional solder.</li>
+<li>Two soldering irons: a fixed-power 25 W iron and a temperature-controlled iron. Use the temperature-controlled one for most electronics joints.</li>
+<li>Older <strong>BTF-LIGHTING WS2813</strong> 5 V, 4 m / 240-pixel strip (backup/experiments), <strong>50 individual SMD WS2812B LEDs</strong> (SparkFun COM-16346), and <strong>1N4148W diodes</strong>. Not required for the current design.</li>
+<li>An external <strong>USB-C PD power bank</strong> (bought separately) powers the LED branch. Use its ordinary regulated 5 V output for this project; do not request a higher PD voltage for the LED strips.</li>
+</ul>
+<h2 id="physical-stock-check">Physical stock check</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>2 Nano ESP32 boards, headers, and at least 1 Qwiic shield fit together correctly</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>2 TMAG5273 sensors, 1 Qwiic mux, cables, magnet</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>2 new WS2812B 1m strips (visually distinguish from old WS2813)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Rotary encoder + breakout + knob; 3 momentary buttons</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>SN74AHCT125N DIP-14 (read marking on chip)</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>USB-C breakout, 2 cables, capacitor, fuse holder, 2A fuse, terminals</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Wire, solder, soldering iron, insulated assembly surface</li>
+</ul>
+<p><strong>Next:</strong> <a href="02-power-safety.html">Power and safety</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="../00-start-here.html"><small>Previous</small><strong>Start here</strong></a>
+<a class="adjacent" href="02-power-safety.html"><small>Next</small><strong>Power &amp; electrical safety</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#original-4project-order">Original 4project order</a>
+<a class="toc-lv2" href="#selected-for-the-mastermind-supplement">Selected for the Mastermind supplement</a>
+<a class="toc-lv2" href="#separate-mouser-order">Separate Mouser order</a>
+<a class="toc-lv2" href="#hardware-already-on-hand">Hardware already on hand</a>
+<a class="toc-lv2" href="#physical-stock-check">Physical stock check</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

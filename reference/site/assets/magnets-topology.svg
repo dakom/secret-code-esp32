@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1070 460" role="img" aria-label="Hardware wiring block diagram"><rect width="1070" height="460" rx="18" fill="#101b2b"/>
+<text x="36" y="50" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="700" font-size="23" text-anchor="start">DUAL TMAG5273 · QWIIC BUS ROUTING</text>
+<rect x="35" y="145" width="250" height="112" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="160.0" y="189.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Nano ESP32 + shield</text>
+<text x="160.0" y="216.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">3.3V · SDA GPIO11 · SCL GPIO12</text>
+<rect x="402" y="137" width="265" height="128" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="534.5" y="189.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">TCA9548A Qwiic mux</text>
+<text x="534.5" y="216.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Main address 0x70</text>
+<rect x="800" y="73" width="239" height="110" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="919.5" y="116.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">TMAG5273 A</text>
+<text x="919.5" y="143.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">CH0 · sensor 0x35</text>
+<rect x="800" y="252" width="239" height="110" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="919.5" y="295.0" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">TMAG5273 B</text>
+<text x="919.5" y="322.0" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">CH1 · sensor 0x35</text>
+<path d="M285 203 L402 203" fill="none" stroke="#70b8ff" stroke-width="4" stroke-linecap="round"/>
+<path d="M667 183 L734 183" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<path d="M734 183 L734 128" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<path d="M734 128 L800 128" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<path d="M667 223 L736 223" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M736 223 L736 307" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M736 307 L800 307" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<text x="40" y="337" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="400" font-size="18" text-anchor="start">Write 0x01 to 0x70 to select CH0, or 0x02 to select CH1.</text>
+<text x="40" y="376" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="400" font-size="17" text-anchor="start">Then address 0x35 normally. One downstream channel at a time avoids address collision.</text>
+<text x="40" y="414" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Qwiic carries 3V3, GND, SDA, SCL · do NOT apply 5V to the TMAG5273 breakout.</text>
+</svg>

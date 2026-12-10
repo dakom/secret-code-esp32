@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Learning map: concepts you will actually exercise This is not a generic ESP32 course. These topics become useful because of your hardware. Concept Whe"/><title>Learning map · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item active" href="02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Reference · Offline handbook</div><h1>Learning map</h1><p class="article-summary">Learning map: concepts you will actually exercise This is not a generic ESP32 course. These topics become useful because of your hardware. Concept Whe</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="reference/02-learning-map" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="learning-map-concepts-you-will-actually-exercise">Learning map: concepts you will actually exercise</h1>
+<p>This is not a generic ESP32 course. These topics become useful <strong>because of your hardware</strong>.</p>
+<table>
+<thead>
+<tr>
+  <th>Concept</th>
+  <th>Where you encounter it</th>
+  <th>Good follow-up question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Input pull-up and active-low GPIO</td>
+  <td>Mastermind buttons</td>
+  <td>Why is a floating input unreliable?</td>
+</tr>
+<tr>
+  <td>Mechanical switch bounce</td>
+  <td>Rotary and three buttons</td>
+  <td>How much debounce is needed?</td>
+</tr>
+<tr>
+  <td>Quadrature phases / state machines</td>
+  <td>Rotary decoder</td>
+  <td>What information do A and B convey?</td>
+</tr>
+<tr>
+  <td>Event dispatch / timers</td>
+  <td>Your custom C callback system</td>
+  <td>What work is safe in ISR vs task context?</td>
+</tr>
+<tr>
+  <td>RMT peripheral timing</td>
+  <td>WS2812B strip</td>
+  <td>How can hardware emit precisely timed pulses?</td>
+</tr>
+<tr>
+  <td>Logic voltage thresholds</td>
+  <td>AHCT125 buffer</td>
+  <td>Why can a 5 V chip understand 3.3 V?</td>
+</tr>
+<tr>
+  <td>Power/current vs voltage</td>
+  <td>88 RGB LEDs and USB bank</td>
+  <td>Why shouldn't current pass through the Nano?</td>
+</tr>
+<tr>
+  <td>Signal chain vs power branches</td>
+  <td>Cut LED sections</td>
+  <td>Why is data serial but power distributed?</td>
+</tr>
+<tr>
+  <td>I²C pull-ups and addresses</td>
+  <td>Qwiic sensors</td>
+  <td>Why can only one 0x35 device be visible per mux selection?</td>
+</tr>
+<tr>
+  <td>Multiplexing</td>
+  <td>TCA9548A</td>
+  <td>How does selecting 0x01 vs 0x02 change the bus?</td>
+</tr>
+<tr>
+  <td>Measurement units and saturation</td>
+  <td>TMAG5273</td>
+  <td>Why is XYZ magnetic flux not automatically distance?</td>
+</tr>
+<tr>
+  <td>Filtering and latency</td>
+  <td>Magnet samples</td>
+  <td>How does smoothing change responsiveness?</td>
+</tr>
+<tr>
+  <td>Interface boundaries</td>
+  <td>Both projects</td>
+  <td>What can be tested on host without attached hardware?</td>
+</tr>
+</tbody>
+</table>
+<h2 id="source-first-learning">Source-first learning</h2>
+<p>If an observation conflicts with a tutorial, <strong>prefer your actual component label, manufacturer pinout, and a multimeter</strong>. For API/version details, prefer the official installed ESP-IDF documentation matched to the version in your repository.</p>
+<h2 id="optional-later-ideas">Optional later ideas</h2>
+<ul>
+<li>Use your existing slotmap/handle design for cancelable input events or LED animation schedules.</li>
+<li>Add a small nonvolatile save (ESP-IDF NVS) to Mastermind.</li>
+<li>Add Wi-Fi telemetry for magnetic sensor traces <strong>after</strong> local acquisition is stable.</li>
+<li>Use the passive buzzers only after checking whether a GPIO can safely drive them or a transistor stage is required.</li>
+</ul>
+</article><footer class="footer-pager"><a class="adjacent" href="01-troubleshooting.html"><small>Previous</small><strong>Troubleshooting</strong></a>
+<a class="adjacent" href="03-sources.html"><small>Next</small><strong>Sources &amp; provenance</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#source-first-learning">Source-first learning</a>
+<a class="toc-lv2" href="#optional-later-ideas">Optional later ideas</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

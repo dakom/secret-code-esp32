@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 550" role="img" aria-label="Hardware wiring block diagram"><rect width="1100" height="550" rx="18" fill="#101b2b"/>
+<text x="35" y="46" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="700" font-size="25" text-anchor="start">MASTER MIND · WIRING TOPOLOGY</text>
+<rect x="40" y="102" width="205" height="95" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="142.5" y="137.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Power bank</text>
+<text x="142.5" y="164.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Two USB-C outputs</text>
+<rect x="335" y="102" width="230" height="95" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="450.0" y="137.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Nano ESP32</text>
+<text x="450.0" y="164.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">USB-C, 3.3 V GPIO</text>
+<rect x="645" y="102" width="190" height="95" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="740.0" y="137.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="17" font-weight="650" text-anchor="middle">SN74AHCT125N</text>
+<text x="740.0" y="164.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">5 V data buffer</text>
+<rect x="870" y="102" width="202" height="95" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="971.0" y="137.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">WS2812B strips</text>
+<text x="971.0" y="164.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">88 LEDs, one data chain</text>
+<rect x="40" y="322" width="235" height="105" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="157.5" y="362.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">USB-C breakout</text>
+<text x="157.5" y="389.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Fused 2 A LED +5V</text>
+<rect x="335" y="322" width="230" height="105" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="450.0" y="362.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Rotary + 3 buttons</text>
+<text x="450.0" y="389.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Independent GPIO input</text>
+<path d="M245 150 L335 150" fill="none" stroke="#70b8ff" stroke-width="4" stroke-linecap="round"/>
+<text x="266" y="136" fill="#70b8ff" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">USB-C A</text>
+<path d="M145 197 L145 322" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<text x="158" y="265" fill="#e9c16c" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">USB-C B</text>
+<path d="M565 153 L645 153" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<text x="580" y="138" fill="#5ad4c2" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">GPIO18</text>
+<path d="M835 153 L870 153" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<text x="840" y="139" fill="#5ad4c2" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">data</text>
+<path d="M450 197 L450 322" fill="none" stroke="#70b8ff" stroke-width="4" stroke-linecap="round"/>
+<text x="459" y="267" fill="#70b8ff" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">GPIO5–9</text>
+<path d="M275 400 L300 400" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M300 400 L300 448" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M300 448 L960 448" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M960 448 L960 197" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M611 448 L611 184" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<path d="M611 184 L645 184" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<text x="710" y="439" fill="#e9c16c" font-family="system-ui,sans-serif" font-weight="400" font-size="13" text-anchor="start">LED 5 V + GND power branches</text>
+<text x="616" y="284" fill="#e9c16c" font-family="system-ui,sans-serif" font-weight="400" font-size="12" text-anchor="start">buffer VCC</text>
+<text x="35" y="483" fill="#5ad4c2" font-family="system-ui,sans-serif" font-weight="700" font-size="15" text-anchor="start">SHARED GROUND</text>
+<text x="198" y="483" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="400" font-size="15" text-anchor="start">Nano GND ↔ buffer GND ↔ LED GND ↔ USB breakout GND</text>
+<text x="35" y="520" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="400" font-size="15" text-anchor="start">Do not join the two USB ports’ +5 V outputs or feed 5 V into an ESP32 GPIO.</text>
+</svg>

@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="G3 · Field measurements, calibration, and useful signals Goal: Turn two changing XYZ values into measurements you can trust enough to build an applica"/><title>G3 · Measurement &amp; calibration · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item active" href="03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Magnetic sensors · Offline handbook</div><h1>G3 · Measurement &amp; calibration</h1><p class="article-summary">G3 · Field measurements, calibration, and useful signals Goal: Turn two changing XYZ values into measurements you can trust enough to build an applica</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="magnets/03-calibration" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="g3--field-measurements-calibration-and-useful-signals">G3 · Field measurements, calibration, and useful signals</h1>
+<p><strong>Goal:</strong> Turn two changing XYZ values into measurements you can trust enough to build an application on.</p>
+<h2 id="what-the-sensor-gives-you">What the sensor gives you</h2>
+<p>Each TMAG5273 reports <strong>three components of magnetic flux density</strong>, in a chip-fixed coordinate system. For a vector <strong>B = (Bx, By, Bz)</strong>, the field magnitude is:</p>
+<p><code>|B| = sqrt(Bx² + By² + Bz²)</code></p>
+<p>A field vector is <strong>not yet</strong> a position, distance, or orientation. Those require geometry, calibration and assumptions about the magnet's placement and orientation. A closer magnet can saturate a sensor, and the field is nonlinear.</p>
+<h2 id="suggested-experiment-notebook">Suggested experiment notebook</h2>
+<table>
+<thead>
+<tr>
+  <th>Experiment</th>
+  <th>Hold fixed</th>
+  <th>Move/change</th>
+  <th>Record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Baseline</td>
+  <td>Sensors and environment</td>
+  <td>No magnet nearby</td>
+  <td>Mean, variation of XYZ</td>
+</tr>
+<tr>
+  <td>Range</td>
+  <td>Magnet orientation</td>
+  <td>Distance toward one sensor</td>
+  <td>Axis values, magnitude, saturation</td>
+</tr>
+<tr>
+  <td>Direction</td>
+  <td>Distance</td>
+  <td>Rotate magnet</td>
+  <td>Sign changes, dominant axes</td>
+</tr>
+<tr>
+  <td>Two sensors</td>
+  <td>Sensor placement</td>
+  <td>Move magnet between A/B</td>
+  <td>Relative vectors and time</td>
+</tr>
+<tr>
+  <td>Noise/filters</td>
+  <td>Geometry</td>
+  <td>Sampling rate</td>
+  <td>Raw vs filtered series</td>
+</tr>
+</tbody>
+</table>
+<h2 id="processing-stages">Processing stages</h2>
+<ol>
+<li><strong>Capture baseline:</strong> Collect stationary XYZ values from both sensors; record mean and spread, sensor mode and units.</li>
+<li><strong>Document axes:</strong> Label each physical PCB so you know what <code>X</code>, <code>Y</code>, and <code>Z</code> mean after mounting.</li>
+<li><strong>Check saturation:</strong> If at or near ±range, move magnet farther away or choose the other supported measurement range.</li>
+<li><strong>Filter carefully:</strong> Begin with a simple finite-window mean or one-pole low-pass and compare its lag vs. jitter. Do not over-smooth until the intended application is known.</li>
+<li><strong>Timestamp measurements:</strong> Alternate sensor readings with timestamps so downstream logic can account for channel-switching delays.</li>
+<li><strong>Log both raw and derived data:</strong> A single derived metric can hide bugs or important information.</li>
+</ol>
+<h2 id="software-design">Software design</h2>
+<div class="code-wrap"><div class="code-label">C</div><pre><code class="lang-c">// Illustrative application record.
+typedef struct {
+    int64_t timestamp_us;
+    uint8_t sensor_id;      // A or B
+    float x_mT, y_mT, z_mT;
+    float magnitude_mT;
+} magnetic_sample_t;
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>You could publish a new sample through your existing callback system. Maintain one place for sensor configuration and one place for per-sensor calibration constants. Keep log writing outside time-critical callbacks.</p>
+<h2 id="reading-list">Reading list</h2>
+<ul>
+<li><a href="https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/hardware_overview/" target="_blank" rel="noopener noreferrer">SparkFun TMAG5273 hardware overview</a></li>
+<li><a href="https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/example_basic/" target="_blank" rel="noopener noreferrer">SparkFun basic example</a></li>
+<li><a href="https://www.sparkfun.com/sparkfun-qwiic-mux-breakout-8-channel-tca9548a.html" target="_blank" rel="noopener noreferrer">TCA9548A Qwiic multiplexer product</a></li>
+</ul>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>A repeatable baseline for sensor A and B is recorded.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Both sensors can produce a clear, timestamped XYZ trace in physical units.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Sensor sign and magnitude behavior make sense under at least two controlled magnet motions.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The filter (if any) can be enabled/disabled to show its effect.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The project records when/why readings saturated.</li>
+</ul>
+<p><strong>Next:</strong> <a href="04-application.html">Choose the first concrete application</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="02-dual-mux.html"><small>Previous</small><strong>G2 · Two sensors &amp; mux</strong></a>
+<a class="adjacent" href="04-application.html"><small>Next</small><strong>G4 · Application design gate</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#what-the-sensor-gives-you">What the sensor gives you</a>
+<a class="toc-lv2" href="#suggested-experiment-notebook">Suggested experiment notebook</a>
+<a class="toc-lv2" href="#processing-stages">Processing stages</a>
+<a class="toc-lv2" href="#software-design">Software design</a>
+<a class="toc-lv2" href="#reading-list">Reading list</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

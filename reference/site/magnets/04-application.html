@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="G4 · Decide what the magnetic project should become The hardware allows many applications, but you did not previously define which one you intend to b"/><title>G4 · Application design gate · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item active" href="04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Magnetic sensors · Offline handbook</div><h1>G4 · Application design gate</h1><p class="article-summary">G4 · Decide what the magnetic project should become The hardware allows many applications, but you did not previously define which one you intend to b</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="magnets/04-application" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="g4--decide-what-the-magnetic-project-should-become">G4 · Decide what the magnetic project should become</h1>
+<p>The hardware allows many applications, but <strong>you did not previously define which one you intend to build</strong>. We won't silently turn this into a joystick, compass, angle meter, robot encoder, presence sensor, or puzzle. This page is a deliberate design gate after the measurement experiments.</p>
+<h2 id="application-brief--fill-in-when-ready">Application brief — fill in when ready</h2>
+<table>
+<thead>
+<tr>
+  <th>Question</th>
+  <th>Your answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>What physical event or motion are we measuring?</td>
+  <td>TBD</td>
+</tr>
+<tr>
+  <td>What counts as a useful output?</td>
+  <td>TBD</td>
+</tr>
+<tr>
+  <td>What accuracy or repeatability is needed?</td>
+  <td>TBD</td>
+</tr>
+<tr>
+  <td>What physical geometry fixes the magnet and sensors?</td>
+  <td>TBD</td>
+</tr>
+<tr>
+  <td>Do we require two sensors, or would one suffice?</td>
+  <td>TBD</td>
+</tr>
+<tr>
+  <td>Does the result need to be on-device, logged, or transmitted over Wi-Fi?</td>
+  <td>TBD</td>
+</tr>
+</tbody>
+</table>
+<h2 id="implementation-options-that-do-not-pre-choose-the-use-case">Implementation options that do <strong>not</strong> pre-choose the use case</h2>
+<ol>
+<li><strong>Sensor service:</strong> A small C module periodically publishes timestamped A and B samples.</li>
+<li><strong>Calibration layer:</strong> Stores offsets, axes and range configuration separately from raw driver data.</li>
+<li><strong>Application logic:</strong> Your actual chosen state estimator / detector / controller, tested against recorded traces.</li>
+<li><strong>Output layer:</strong> Serial log first, optionally Wi-Fi telemetry or a physical indicator later.</li>
+</ol>
+<h2 id="design-gate">Design gate</h2>
+<p>Before making custom mountings, show two recorded sample traces to your coding agent and write a one-paragraph desired behavior. Then define a measurable acceptance test, e.g. &quot;given recorded trace X, application output should transition at known physical motion Y.&quot;</p>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>A one-paragraph physical application description is written.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>The need for both sensors is explained or reconsidered.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>A target behavior and acceptance criteria are derived from actual sensor data.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Any new required parts are listed separately, rather than retroactively claimed as already owned.</li>
+</ul>
+</article><footer class="footer-pager"><a class="adjacent" href="03-calibration.html"><small>Previous</small><strong>G3 · Measurement &amp; calibration</strong></a>
+<a class="adjacent" href="../reference/01-troubleshooting.html"><small>Next</small><strong>Troubleshooting</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#application-brief--fill-in-when-ready">Application brief — fill in when ready</a>
+<a class="toc-lv2" href="#implementation-options-that-do-not-pre-choose-the-use-case">Implementation options that do not pre-choose the use case</a>
+<a class="toc-lv2" href="#design-gate">Design gate</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

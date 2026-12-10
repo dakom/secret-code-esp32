@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Sources, links, and what is confirmed Primary documentation - Arduino Nano ESP32 user guide and GPIO maphttps://docs.arduino.cc/tutorials/nano-esp32/c"/><title>Sources &amp; provenance · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item active" href="03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Reference · Offline handbook</div><h1>Sources &amp; provenance</h1><p class="article-summary">Sources, links, and what is confirmed Primary documentation - Arduino Nano ESP32 user guide and GPIO maphttps://docs.arduino.cc/tutorials/nano-esp32/c</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="reference/03-sources" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="sources-links-and-what-is-confirmed">Sources, links, and what is confirmed</h1>
+<h2 id="primary-documentation">Primary documentation</h2>
+<ul>
+<li><a href="https://docs.arduino.cc/tutorials/nano-esp32/cheat-sheet/" target="_blank" rel="noopener noreferrer">Arduino Nano ESP32 user guide and GPIO map</a> — physical Nano labels ↔ ESP32 GPIO numbers.</li>
+<li><a href="https://store.arduino.cc/products/nano-esp32" target="_blank" rel="noopener noreferrer">Arduino Nano ESP32 product specifications</a> — ESP32-S3, 3.3 V I/O and memory.</li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/rmt.html" target="_blank" rel="noopener noreferrer">Espressif ESP32-S3 RMT documentation</a> — RMT timing driver and WS2812 examples.</li>
+<li><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/peripherals/i2c.html" target="_blank" rel="noopener noreferrer">Espressif ESP32-S3 I²C documentation</a> — I²C driver APIs; match your installed ESP-IDF version.</li>
+<li><a href="https://learn.adafruit.com/adafruit-neopixel-uberguide?view=all" target="_blank" rel="noopener noreferrer">Adafruit NeoPixel Überguide</a> — power injection, data resistor, bulk capacitor, and ground reference.</li>
+<li><a href="https://www.ti.com/product/SN74AHCT125/part-details/SN74AHCT125N" target="_blank" rel="noopener noreferrer">TI SN74AHCT125 product page</a> — 5 V supply, TTL-compatible input, active-low output-enable, DIP-14.</li>
+<li><a href="https://www.sparkfun.com/sparkfun-qwiic-shield-for-arduino-nano.html" target="_blank" rel="noopener noreferrer">SparkFun Qwiic Nano shield</a> — Nano footprint, shield connection and stackable headers.</li>
+<li><a href="https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/hardware_overview/" target="_blank" rel="noopener noreferrer">SparkFun TMAG5273 hardware overview</a> — default 0x35, measurement range, power.</li>
+<li><a href="https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/example_basic/" target="_blank" rel="noopener noreferrer">SparkFun TMAG5273 example</a> — observed X/Y/Z read behavior.</li>
+<li><a href="https://www.sparkfun.com/sparkfun-qwiic-mux-breakout-8-channel-tca9548a.html" target="_blank" rel="noopener noreferrer">SparkFun 8-channel Qwiic mux</a> — 0x70, downstream channel selection.</li>
+<li><a href="https://learn.sparkfun.com/tutorials/qwiic-mux-hookup-guide" target="_blank" rel="noopener noreferrer">SparkFun mux hookup guide</a> — address routing and Qwiic connectors.</li>
+</ul>
+<h2 id="purchase-references">Purchase references</h2>
+<ul>
+<li><a href="https://www.4project.co.il/product/arduino-nano-esp32" target="_blank" rel="noopener noreferrer">4project Nano ESP32</a></li>
+<li><a href="https://www.4project.co.il/product/addressable-rgb-60-led-strip-5v-1m-ws2812b" target="_blank" rel="noopener noreferrer">4project WS2812B strip</a></li>
+<li><a href="https://www.4project.co.il/product/quadrature-encoder-24-steps-rgb" target="_blank" rel="noopener noreferrer">4project rotary encoder</a></li>
+<li><a href="https://www.4project.co.il/product/6049" target="_blank" rel="noopener noreferrer">4project rotary breakout</a></li>
+<li><a href="https://www.4project.co.il/product/pololu-usb-c-female-connector-breakout-board" target="_blank" rel="noopener noreferrer">4project USB-C breakout</a></li>
+<li><a href="https://www.mouser.co.il/en/ProductDetail/Texas-Instruments/SN74AHCT125N" target="_blank" rel="noopener noreferrer">Mouser SN74AHCT125N</a></li>
+</ul>
+<h2 id="provenance-legend">Provenance legend</h2>
+<ul>
+<li><strong>Original order:</strong> Listed in the original 4project order.</li>
+<li><strong>Supplementary order:</strong> Selected later for the Mastermind build; arrival confirmed <strong>by inspection, not from an invoice</strong>.</li>
+<li><strong>Already on hand:</strong> Solder, wire, older strips, and tools owned before these projects.</li>
+<li><strong>Manufacturer-verified:</strong> Electrical behavior/address/pin map comes from supplier/manufacturer documents above.</li>
+<li><strong>Proposed design:</strong> Exact GPIO assignment, section layout, palette, button semantics and eventual magnetic application remain design choices.</li>
+</ul>
+<p>This guide was authored <strong>December 2026</strong>. Product pages, ESP-IDF APIs, and stock listings may change; don't use an old retail price as an electrical specification.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="02-learning-map.html"><small>Previous</small><strong>Learning map</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#primary-documentation">Primary documentation</a>
+<a class="toc-lv2" href="#purchase-references">Purchase references</a>
+<a class="toc-lv2" href="#provenance-legend">Provenance legend</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

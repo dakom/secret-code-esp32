@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="G2 · Two sensors, one I²C bus, no address conflict Goal: Read two identical TMAG5273 at address 0x35 by choosing one downstream bus at a time through "/><title>G2 · Two sensors &amp; mux · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item active" href="02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Magnetic sensors · Offline handbook</div><h1>G2 · Two sensors &amp; mux</h1><p class="article-summary">G2 · Two sensors, one I²C bus, no address conflict Goal: Read two identical TMAG5273 at address 0x35 by choosing one downstream bus at a time through </p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="magnets/02-dual-mux" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="g2--two-sensors-one-ic-bus-no-address-conflict">G2 · Two sensors, one I²C bus, no address conflict</h1>
+<p><strong>Goal:</strong> Read two identical <strong>TMAG5273 at address 0x35</strong> by choosing one downstream bus at a time through the <strong>TCA9548A Qwiic mux (0x70)</strong>.</p>
+<p><figure class="diagram"><img src="../assets/magnets-topology.svg" alt="Mux and two sensor channels" loading="lazy"/><figcaption>Mux and two sensor channels</figcaption></figure></p>
+<h2 id="why-the-mux-is-useful">Why the mux is useful</h2>
+<p>Both sensors respond to the same <strong>default 7-bit I²C address</strong>. Without separation, one I²C transaction would address both simultaneously. The mux has <strong>eight downstream channels</strong>, and its own I²C address is usually <strong>0x70</strong>.</p>
+<h2 id="connect">Connect</h2>
+<div class="code-wrap"><div class="code-label">TEXT</div><pre><code class="lang-text">Nano 3.3V Qwiic shield
+     ↓ Qwiic cable
+Mux MAIN port (0x70)
+     ├── Channel 0 → Sensor A (0x35)
+     └── Channel 1 → Sensor B (0x35)
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>Confirm the board's silk-screen labels. A <code>MAIN</code> pass-through port is <strong>not</strong> a numbered mux channel. Plug each sensor into its own <strong>downstream</strong> channel.</p>
+<h2 id="select-a-channel">Select a channel</h2>
+<p>A TCA9548A channel-selection write sends a bit mask to <strong>mux address 0x70</strong>:</p>
+<div class="code-wrap"><div class="code-label">C</div><pre><code class="lang-c">// Conceptual transaction: write exactly one byte to the mux.
+uint8_t channel_mask = (uint8_t)(1u &lt;&lt; channel); // channel 0..7
+// i2c_write(mux_0x70, &amp;channel_mask, 1);
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>Selecting <strong>channel 0</strong> means <code>0x01</code>. Selecting <strong>channel 1</strong> means <code>0x02</code>. Then the ordinary sensor read still targets <strong>0x35</strong>. The channel choice persists until changed, so don't leave multiple same-address channels enabled simultaneously.</p>
+<h2 id="implement-sequence">Implement sequence</h2>
+<ol>
+<li>With only the mux attached, detect <strong>0x70</strong> upstream.</li>
+<li>Plug sensor A into CH0, select <code>0x01</code>, verify <strong>0x35</strong>.</li>
+<li>Plug sensor B into CH1, select <code>0x02</code>, verify <strong>0x35</strong>.</li>
+<li>Alternate CH0 → read A and CH1 → read B at a manageable rate.</li>
+<li>Log A and B with <strong>distinct names</strong>, timestamps and channel numbers.</li>
+<li>Disconnect either sensor and confirm the other still works.</li>
+</ol>
+<p>The mux can be treated as an I²C routing layer; your <code>tmag5273_read_field()</code> API should not care <em>which physical channel</em> produced the reading. Have a separate <code>mux_select_channel(channel)</code> primitive.</p>
+<h2 id="pitfalls">Pitfalls</h2>
+<ul>
+<li>Scanning upstream while no channel is active won't see downstream sensors.</li>
+<li>Leaving <strong>both</strong> channels enabled will reproduce the address conflict.</li>
+<li>Repeatedly selecting channels adds a small transaction; it is not &quot;two fully simultaneous measurements&quot;. If you eventually need synchronized sampling, choose a time-stamping strategy and evaluate the sensor's triggering options.</li>
+<li>If the shield or mux pull-ups are duplicated, the I²C pull-up network may be too strong. Inspect schematics if you see unreliable bus behavior; don't randomly add external resistors.</li>
+</ul>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><code>0x70</code> is present upstream; each chosen channel independently exposes a <code>0x35</code> sensor.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Sensor A and B show distinguishable readings when the magnet approaches only one of them.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No channel switching produces stale/cross-contaminated samples.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Failure of either sensor is surfaced without crashing the loop.</li>
+</ul>
+<p><strong>Next:</strong> <a href="03-calibration.html">Calibrate and interpret the measurements</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="01-one-sensor.html"><small>Previous</small><strong>G1 · One TMAG5273</strong></a>
+<a class="adjacent" href="03-calibration.html"><small>Next</small><strong>G3 · Measurement &amp; calibration</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#why-the-mux-is-useful">Why the mux is useful</a>
+<a class="toc-lv2" href="#connect">Connect</a>
+<a class="toc-lv2" href="#select-a-channel">Select a channel</a>
+<a class="toc-lv2" href="#implement-sequence">Implement sequence</a>
+<a class="toc-lv2" href="#pitfalls">Pitfalls</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 480" role="img" aria-label="Hardware wiring block diagram"><rect width="1090" height="480" rx="18" fill="#101b2b"/>
+<text x="35" y="48" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="700" font-size="23" text-anchor="start">SN74AHCT125N · DIP-14 · ONE NON-INVERTING BUFFER</text>
+<rect x="350" y="89" width="354" height="293" rx="13" fill="#24364c" stroke="#70b8ff" stroke-width="2"/>
+<text x="527" y="121" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="700" font-size="20" text-anchor="middle">TI SN74AHCT125N</text>
+<text x="527" y="145" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="600" font-size="12" text-anchor="middle">ONE CHANNEL ENABLED · 5V POWER</text>
+<path d="M372 159 L683 159" fill="none" stroke="#40556b" stroke-width="1" stroke-linecap="round"/>
+<text x="371" y="187" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Pin 1  OE̅  → GND (enable)</text>
+<text x="371" y="219" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Pin 2  A   ← ESP32 GPIO18</text>
+<text x="371" y="251" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Pin 3  Y   → 330Ω → DIN</text>
+<text x="371" y="283" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Pin 14 VCC → +5 V</text>
+<text x="371" y="315" fill="#e6edf4" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Pin 7  GND → shared GND</text>
+<rect x="28" y="179" width="235" height="79" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="145.5" y="206.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">Nano ESP32</text>
+<text x="145.5" y="233.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">GPIO18 · 3.3V data</text>
+<rect x="802" y="179" width="255" height="79" rx="13" fill="#1d2d42" stroke="#40556b" stroke-width="2"/>
+<text x="929.5" y="206.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">First WS2812B</text>
+<text x="929.5" y="233.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">DIN · approximately 5V</text>
+<path d="M263 218 L350 218" fill="none" stroke="#70b8ff" stroke-width="4" stroke-linecap="round"/>
+<path d="M704 218 L802 218" fill="none" stroke="#5ad4c2" stroke-width="4" stroke-linecap="round"/>
+<text x="744" y="203" fill="#e9c16c" font-family="system-ui,sans-serif" font-weight="400" font-size="13" text-anchor="start">330Ω</text>
+<path d="M535 89 L535 60" fill="none" stroke="#e9c16c" stroke-width="4" stroke-linecap="round"/>
+<text x="546" y="75" fill="#e9c16c" font-family="system-ui,sans-serif" font-weight="400" font-size="13" text-anchor="start">+5V</text>
+<rect x="802" y="307" width="255" height="79" rx="13" fill="#303624" stroke="#e9c16c" stroke-width="2"/>
+<text x="929.5" y="334.5" fill="#e6edf4" font-family="system-ui,sans-serif" font-size="17" font-weight="650" text-anchor="middle">100 nF ceramic</text>
+<text x="929.5" y="361.5" fill="#a9bdd0" font-family="system-ui,sans-serif" font-size="13" text-anchor="middle">Pins 14 (+5V) and 7 (GND)</text>
+<path d="M704 344 L802 344" fill="none" stroke="#e9c16c" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 7"/>
+<text x="28" y="436" fill="#a9bdd0" font-family="system-ui,sans-serif" font-weight="400" font-size="16" text-anchor="start">Unused logic inputs need defined levels. Common GND is essential.</text>
+</svg>

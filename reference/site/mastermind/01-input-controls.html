@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="M1 · Rotary encoder + three buttons Goal: Convert messy physical input into deterministic, testable C events. You can finish this milestone without an"/><title>M1 · Input controls · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item active" href="01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Mastermind · Offline handbook</div><h1>M1 · Input controls</h1><p class="article-summary">M1 · Rotary encoder + three buttons Goal: Convert messy physical input into deterministic, testable C events. You can finish this milestone without an</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="mastermind/01-input-controls" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="m1--rotary-encoder--three-buttons">M1 · Rotary encoder + three buttons</h1>
+<p><strong>Goal:</strong> Convert messy physical input into deterministic, testable C events. You can finish this milestone <strong>without any WS2812B wiring</strong>.</p>
+<h2 id="hardware">Hardware</h2>
+<ul>
+<li>Nano ESP32, rotary encoder plus its compatible breakout, transparent knob.</li>
+<li>Three <strong>momentary</strong> pushbuttons (SET / CANCEL / SUBMIT).</li>
+<li>Breadboard and low-current jumper wires. Use the proposed <a href="../hardware/03-pin-plan.html">pin map</a>.</li>
+<li>Optional: multimeter continuity mode for switch terminal identification.</li>
+</ul>
+<h2 id="steps">Steps</h2>
+<ol>
+<li>Inspect the breakout's <strong>actual labels</strong> before assigning wires. Do not assume all RGB encoder products share the same pinout.</li>
+<li>Wire encoder A and B to proposed <strong>GPIO5/GPIO6</strong>; common to GND. Use pull-ups if appropriate for that breakout.</li>
+<li>Wire each normally-open button from proposed <strong>GPIO7/GPIO8/GPIO9 to GND</strong> and enable internal pull-ups.</li>
+<li>Print raw A/B levels and button edges at a controlled sample rate. Don't print continuously inside an ISR.</li>
+<li>Implement a <strong>quadrature decoder</strong> that recognizes a complete detent. Your 24-step encoder may produce multiple electrical transitions per tactile click; test real behavior.</li>
+<li>Add button debounce and optionally long-press detection via your timer/callback system. Avoid arbitrary sleeps in input callbacks.</li>
+<li>Introduce a small event enum in C, e.g. <code>INPUT_ROTATE_CW</code>, <code>INPUT_ROTATE_CCW</code>, <code>INPUT_SET</code>, <code>INPUT_CANCEL</code>, <code>INPUT_SUBMIT</code>.</li>
+</ol>
+<h2 id="state-flow">State flow</h2>
+<p><figure class="diagram"><img src="../assets/input-events.svg" alt="Encoder/button event diagram" loading="lazy"/><figcaption>Encoder/button event diagram</figcaption></figure></p>
+<p>One input event should not know about LED data or game rules. Keep these layers separate:</p>
+<div class="code-wrap"><div class="code-label">C</div><pre><code class="lang-c">// Illustrative interface; adapt to your existing callback system.
+typedef enum {
+    INPUT_ROTATE_CW,
+    INPUT_ROTATE_CCW,
+    INPUT_SET,
+    INPUT_CANCEL,
+    INPUT_SUBMIT,
+} input_event_t;
+
+void game_on_input(input_event_t event);
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<h2 id="things-to-learn-on-purpose">Things to learn on purpose</h2>
+<ul>
+<li>Mechanical <strong>contact bounce</strong> vs. encoder phase sequences.</li>
+<li><strong>GPIO interrupt</strong> vs. periodic sampling; neither requires adopting FreeRTOS queues for your whole application.</li>
+<li>Pull-ups: a pressed-to-GND switch reads <strong>LOW</strong>.</li>
+<li>ISR-safety: publish a small event; let your application loop do longer work.</li>
+</ul>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>A clockwise detent produces exactly one clockwise event; reverse one counter-clockwise event, including during fast motion.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Every button press produces <strong>one</strong> logical press, even after deliberate bouncing/fast taps.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Two input controls can be used rapidly without stale/duplicated callbacks.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>This behavior is observable in your real hardware, not only in SimulIDE.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Pin numbers, pull-up choices, and debounce strategy are recorded in <code>PROJECT_STATUS.md</code>.</li>
+</ul>
+<p><strong>Next:</strong> <a href="02-first-light.html">First light</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="00-project.html"><small>Previous</small><strong>Mastermind overview</strong></a>
+<a class="adjacent" href="02-first-light.html"><small>Next</small><strong>M2 · First RGB LEDs</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#hardware">Hardware</a>
+<a class="toc-lv2" href="#steps">Steps</a>
+<a class="toc-lv2" href="#state-flow">State flow</a>
+<a class="toc-lv2" href="#things-to-learn-on-purpose">Things to learn on purpose</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

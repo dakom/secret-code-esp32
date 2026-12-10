@@ -1,0 +1,149 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="Troubleshooting playbook Change one variable at a time. Keep a written before/after result. The fastest diagnosis often comes from a simple meter, not"/><title>Troubleshooting · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item active" href="01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Reference · Offline handbook</div><h1>Troubleshooting</h1><p class="article-summary">Troubleshooting playbook Change one variable at a time. Keep a written before/after result. The fastest diagnosis often comes from a simple meter, not</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="reference/01-troubleshooting" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="troubleshooting-playbook">Troubleshooting playbook</h1>
+<p><strong>Change one variable at a time.</strong> Keep a written before/after result. The fastest diagnosis often comes from a simple meter, not from adding more code.</p>
+<h2 id="mastermind">Mastermind</h2>
+<table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>Likely layer</th>
+  <th>Check first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Buttons read pressed at idle</td>
+  <td>GPIO</td>
+  <td>Pull-up configured? Switch attached between pin and GND?</td>
+</tr>
+<tr>
+  <td>Encoder reverses unexpectedly</td>
+  <td>Decoder</td>
+  <td>A/B wiring, transition table, detent vs edge count, bounce</td>
+</tr>
+<tr>
+  <td>LED strip dark</td>
+  <td>Power/data</td>
+  <td>5 V at strip? Common ground? DIN not DOUT? RMT pin correct?</td>
+</tr>
+<tr>
+  <td>Wrong colors on all pixels</td>
+  <td>Driver</td>
+  <td>RGB/GRB order and bytes, pixel index offsets</td>
+</tr>
+<tr>
+  <td>First few LEDs okay, later ones wrong</td>
+  <td>Power/chain</td>
+  <td>Voltage drop, DIN/DOUT at a cut, uninsulated solder pad</td>
+</tr>
+<tr>
+  <td>Pixels flash during boot</td>
+  <td>Sequencing</td>
+  <td>Buffer output-enable state / data before pixel power ready</td>
+</tr>
+<tr>
+  <td>ESP32 resets during bright pattern</td>
+  <td>Power</td>
+  <td>LED load, shared ground, USB output rating, fuse</td>
+</tr>
+<tr>
+  <td>History rows appear out of order</td>
+  <td>Mapping</td>
+  <td>Physical segment chain vs software index map</td>
+</tr>
+<tr>
+  <td>Duplicate scoring incorrect</td>
+  <td>Pure logic</td>
+  <td>Two-pass exact/misplaced algorithm, consumed marker</td>
+</tr>
+<tr>
+  <td>Buttons work in isolation but not with LEDs</td>
+  <td>Timing</td>
+  <td>Interrupt work too long, lock contention, renderer flush too often</td>
+</tr>
+</tbody>
+</table>
+<h2 id="magnetic-sensors">Magnetic sensors</h2>
+<table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>Likely layer</th>
+  <th>Check first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>No devices at all</td>
+  <td>I²C/power</td>
+  <td>Nano A4/GPIO11 SDA, A5/GPIO12 SCL, 3.3 V/GND, shield orientation</td>
+</tr>
+<tr>
+  <td>Mux <code>0x70</code> responds, sensor <code>0x35</code> absent</td>
+  <td>Routing</td>
+  <td>Selected correct downstream channel? Qwiic cable?</td>
+</tr>
+<tr>
+  <td>Sensor <code>0x35</code> on both channels at once</td>
+  <td>Mux mask</td>
+  <td>Mask should select one bit at a time (<code>0x01</code>, <code>0x02</code>)</td>
+</tr>
+<tr>
+  <td>Constant XYZ</td>
+  <td>Sensor config</td>
+  <td>Measurement mode, data-ready, correct register decode</td>
+</tr>
+<tr>
+  <td>Sudden clipping near magnet</td>
+  <td>Sensor range</td>
+  <td>Too close or configured ±40 mT when ±80 mT needed</td>
+</tr>
+<tr>
+  <td>A/B readings mixed up</td>
+  <td>Naming</td>
+  <td>Log channel and sensor ID with timestamp</td>
+</tr>
+<tr>
+  <td>I²C unreliable as more devices join</td>
+  <td>Electrical</td>
+  <td>Qwiic pull-ups, cables, 100 kHz test, wiring</td>
+</tr>
+</tbody>
+</table>
+<h2 id="escalation-checklist">Escalation checklist</h2>
+<p>When sharing a problem with Codex or Claude, provide:</p>
+<ol>
+<li><strong>Exact board and component models.</strong></li>
+<li><strong>Pin assignments</strong> as actual ESP32 GPIO numbers and a small wiring photograph/diagram.</li>
+<li><strong>Power measurements</strong> (including GND reference) for hardware symptoms.</li>
+<li>A <strong>minimal reproducible firmware test</strong> and its build output.</li>
+<li><strong>Expected vs observed behavior</strong> and whether SimulIDE reproduced it.</li>
+</ol>
+<p>Don't ask a coding agent to fix unexplained power glitches by changing timer delays; diagnose the electrical boundary first.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="../magnets/04-application.html"><small>Previous</small><strong>G4 · Application design gate</strong></a>
+<a class="adjacent" href="02-learning-map.html"><small>Next</small><strong>Learning map</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#mastermind">Mastermind</a>
+<a class="toc-lv2" href="#magnetic-sensors">Magnetic sensors</a>
+<a class="toc-lv2" href="#escalation-checklist">Escalation checklist</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

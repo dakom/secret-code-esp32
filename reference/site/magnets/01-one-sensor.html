@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="G1 · Read one TMAG5273 over Qwiic I²C Goal: Prove that the ESP32-S3 can read a real magnetic field, independently of any mux or finished application. "/><title>G1 · One TMAG5273 · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="../mastermind/00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="../mastermind/01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item" href="../mastermind/02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="../mastermind/03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="../mastermind/04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="../mastermind/05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="../mastermind/06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item active" href="01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Magnetic sensors · Offline handbook</div><h1>G1 · One TMAG5273</h1><p class="article-summary">G1 · Read one TMAG5273 over Qwiic I²C Goal: Prove that the ESP32-S3 can read a real magnetic field, independently of any mux or finished application. </p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="magnets/01-one-sensor" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="g1--read-one-tmag5273-over-qwiic-ic">G1 · Read one TMAG5273 over Qwiic I²C</h1>
+<p><strong>Goal:</strong> Prove that the ESP32-S3 can read a real magnetic field, independently of any mux or finished application.</p>
+<h2 id="physical-setup">Physical setup</h2>
+<ol>
+<li>Power the Nano through USB; attach the Qwiic shield with pins <strong>correctly aligned</strong>. The shield should expose <strong>3V3, GND, SDA, SCL</strong> and provide polarized 4-pin Qwiic connectors.</li>
+<li>Connect a <strong>single TMAG5273</strong> directly to the shield using one Qwiic cable. Do <strong>not</strong> add the mux yet.</li>
+<li>Set your ESP-IDF I²C controller to proposed <strong>GPIO11 = SDA (A4)</strong> and <strong>GPIO12 = SCL (A5)</strong>; these are the Nano default pair.</li>
+<li>Start at a conservative I²C speed (e.g. <strong>100 kHz</strong>) and scan addresses.</li>
+<li>Confirm the sensor responds at <strong>0x35</strong> (SparkFun board default). If it doesn't, verify the physical shield voltage and cable orientation before changing software.</li>
+</ol>
+<h2 id="talk-to-the-sensor">Talk to the sensor</h2>
+<ul>
+<li>Read a <strong>device identification/status register</strong> from the TMAG5273 according to the manufacturer's register map; don't mistake a mere ACK for successful data acquisition.</li>
+<li>Configure a continuous or triggered measurement mode and the desired measurement range (<strong>±40 mT or ±80 mT</strong> on this breakout).</li>
+<li>Read and decode <strong>X, Y, Z</strong> field samples; print both raw and converted values with an explicit unit (<code>mT</code>).</li>
+<li>Move the magnet at a safe distance and observe the direction and magnitude changes on each axis.</li>
+</ul>
+<p>SparkFun's <a href="https://docs.sparkfun.com/SparkFun_Qwiic_Hall_Effect_Sensor_TMAG5273/hardware_overview/" target="_blank" rel="noopener noreferrer">hardware overview</a> documents the default address, range and input voltage. Their examples use Arduino libraries, but you can use the same <strong>sensor protocol</strong> with your ESP-IDF C driver.</p>
+<h2 id="a-clean-software-boundary">A clean software boundary</h2>
+<div class="code-wrap"><div class="code-label">C</div><pre><code class="lang-c">// Illustrative, not a compiled TMAG5273 driver.
+typedef struct {
+    float x_mT, y_mT, z_mT;
+} field3_t;
+
+// Implement against your I2C abstraction and datasheet.
+bool tmag5273_read_field(void *device, field3_t *out);
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>The I²C driver should have ownership of the bus; the magnetic field application shouldn't know register transactions or Qwiic connector details.</p>
+<h2 id="physical-cautions">Physical cautions</h2>
+<p>The 1-inch magnet may be strong. <strong>Do not let it snap into the small breakout board</strong>, and keep conductive magnet faces away from exposed contacts. Start several centimeters away and approach slowly. If readings saturate at the range limit, increase distance rather than forcing an inaccurate calibration.</p>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>I²C scan identifies <strong>0x35</strong>, sensor register read succeeds.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Printed X/Y/Z readings change predictably when moving the magnet near different sides.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Without the magnet nearby, baseline samples remain reasonably stable.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Unplugging the sensor is correctly reported as a communication failure.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Unit, measurement range, pins and I²C bus settings are documented.</li>
+</ul>
+<p><strong>Next:</strong> <a href="02-dual-mux.html">Add the Qwiic mux and second sensor</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="00-project.html"><small>Previous</small><strong>Magnetic project overview</strong></a>
+<a class="adjacent" href="02-dual-mux.html"><small>Next</small><strong>G2 · Two sensors &amp; mux</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#physical-setup">Physical setup</a>
+<a class="toc-lv2" href="#talk-to-the-sensor">Talk to the sensor</a>
+<a class="toc-lv2" href="#a-clean-software-boundary">A clean software boundary</a>
+<a class="toc-lv2" href="#physical-cautions">Physical cautions</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="color-scheme" content="dark"/><meta name="description" content="M2 · First light: ESP32 → AHCT125 → four LEDs Goal: Light a short WS2812B strip with stable, independently controlled colors, using the Mouser SN74AHC"/><title>M2 · First RGB LEDs · ESP32 Lab</title><link rel="stylesheet" href="../assets/site.css"/><script>window.LAB_BASE=".."</script><script src="../assets/site.js" defer></script></head><body><header class="topbar"><button id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation">☰</button><a class="brand" href="../index.html"><span class="brand-logo">◈</span><span>ESP32 Lab <em>Field Guide</em></span></a><button class="search-trigger" id="search-open" type="button"><span>⌕ Search handbook</span><span class="keycap">⌘ K</span></button></header><div class="shell"><nav class="sidebar" aria-label="Chapter navigation"><div class="nav-group">Start</div>
+<a class="nav-item" href="../00-start-here.html" data-page="00-start-here"><span class="nav-dot"></span><span>Start here</span></a>
+<div class="nav-group">Hardware</div>
+<a class="nav-item" href="../hardware/01-inventory.html" data-page="hardware/01-inventory"><span class="nav-dot"></span><span>Inventory &amp; purchased parts</span></a>
+<a class="nav-item" href="../hardware/02-power-safety.html" data-page="hardware/02-power-safety"><span class="nav-dot"></span><span>Power &amp; electrical safety</span></a>
+<a class="nav-item" href="../hardware/03-pin-plan.html" data-page="hardware/03-pin-plan"><span class="nav-dot"></span><span>GPIO &amp; wiring plan</span></a>
+<a class="nav-item" href="../hardware/04-workflow.html" data-page="hardware/04-workflow"><span class="nav-dot"></span><span>Simulation &amp; agent workflow</span></a>
+<div class="nav-group">Mastermind</div>
+<a class="nav-item" href="00-project.html" data-page="mastermind/00-project"><span class="nav-dot"></span><span>Mastermind overview</span></a>
+<a class="nav-item" href="01-input-controls.html" data-page="mastermind/01-input-controls"><span class="nav-dot"></span><span>M1 · Input controls</span></a>
+<a class="nav-item active" href="02-first-light.html" data-page="mastermind/02-first-light"><span class="nav-dot"></span><span>M2 · First RGB LEDs</span></a>
+<a class="nav-item" href="03-layout-power.html" data-page="mastermind/03-layout-power"><span class="nav-dot"></span><span>M3 · Strip layout &amp; power</span></a>
+<a class="nav-item" href="04-game-logic.html" data-page="mastermind/04-game-logic"><span class="nav-dot"></span><span>M4 · Pure C game engine</span></a>
+<a class="nav-item" href="05-integration.html" data-page="mastermind/05-integration"><span class="nav-dot"></span><span>M5 · Playable game</span></a>
+<a class="nav-item" href="06-enclosure.html" data-page="mastermind/06-enclosure"><span class="nav-dot"></span><span>M6 · Enclosure</span></a>
+<div class="nav-group">Magnetic sensors</div>
+<a class="nav-item" href="../magnets/00-project.html" data-page="magnets/00-project"><span class="nav-dot"></span><span>Magnetic project overview</span></a>
+<a class="nav-item" href="../magnets/01-one-sensor.html" data-page="magnets/01-one-sensor"><span class="nav-dot"></span><span>G1 · One TMAG5273</span></a>
+<a class="nav-item" href="../magnets/02-dual-mux.html" data-page="magnets/02-dual-mux"><span class="nav-dot"></span><span>G2 · Two sensors &amp; mux</span></a>
+<a class="nav-item" href="../magnets/03-calibration.html" data-page="magnets/03-calibration"><span class="nav-dot"></span><span>G3 · Measurement &amp; calibration</span></a>
+<a class="nav-item" href="../magnets/04-application.html" data-page="magnets/04-application"><span class="nav-dot"></span><span>G4 · Application design gate</span></a>
+<div class="nav-group">Reference</div>
+<a class="nav-item" href="../reference/01-troubleshooting.html" data-page="reference/01-troubleshooting"><span class="nav-dot"></span><span>Troubleshooting</span></a>
+<a class="nav-item" href="../reference/02-learning-map.html" data-page="reference/02-learning-map"><span class="nav-dot"></span><span>Learning map</span></a>
+<a class="nav-item" href="../reference/03-sources.html" data-page="reference/03-sources"><span class="nav-dot"></span><span>Sources &amp; provenance</span></a></nav><main class="document" id="main"><header class="article-head"><div class="eyebrow">Mastermind · Offline handbook</div><h1>M2 · First RGB LEDs</h1><p class="article-summary">M2 · First light: ESP32 → AHCT125 → four LEDs Goal: Light a short WS2812B strip with stable, independently controlled colors, using the Mouser SN74AHC</p><div class="toolbar"><button class="mark-done" type="button" data-mark-done="mastermind/02-first-light" aria-pressed="false">○ Mark page complete</button></div></header><article class="content"><h1 id="m2--first-light-esp32--ahct125--four-leds">M2 · First light: ESP32 → AHCT125 → four LEDs</h1>
+<p><strong>Goal:</strong> Light a short WS2812B strip with stable, independently controlled colors, using the <strong>Mouser SN74AHCT125N</strong> as a proper data-level buffer.</p>
+<h2 id="hardware-and-wiring">Hardware and wiring</h2>
+<ol>
+<li>Use <strong>one uncut or freshly cut four-pixel strip section</strong>. First identify the arrows and <strong>DIN → DOUT direction</strong> on the strip.</li>
+<li>Wire the <strong>5 V LED power branch</strong>, common GND, bulk capacitor, and current protection as described in <a href="../hardware/02-power-safety.html">power/safety</a>.</li>
+<li>Wire <strong>SN74AHCT125N DIP-14</strong>: VCC=pin 14 to +5V; GND=pin 7; 1OE̅=pin 1 to GND; 1A=pin 2 to Nano GPIO18; 1Y=pin 3 through <strong>330 Ω near the LED</strong> to first DIN.</li>
+<li>Put a <strong>100 nF capacitor across buffer pin 14 (+5V) and pin 7 (GND)</strong>, close to the chip.</li>
+<li>Verify <strong>no 5 V line reaches any ESP32 GPIO</strong>. Check with a meter <strong>before power-on</strong>.</li>
+<li>Start at very low LED brightness. The 2 A fuse is <strong>not</strong> permission to render 88 pixels at full white.</li>
+</ol>
+<p><figure class="diagram"><img src="../assets/buffer-wiring.svg" alt="Buffer pinout" loading="lazy"/><figcaption>Buffer pinout</figcaption></figure></p>
+<h2 id="firmware">Firmware</h2>
+<p>Use ESP-IDF's <strong>RMT peripheral</strong> to generate WS2812B timing. You may use Espressif's <code>led_strip</code> component for the first bring-up, then replace its abstraction with a custom RMT encoder if that fits your learning goals. Keep your own event architecture either way.</p>
+<p>Your <code>led_output</code> module should expose roughly:</p>
+<div class="code-wrap"><div class="code-label">C</div><pre><code class="lang-c">// Example design contract, NOT a pre-existing implementation.
+typedef struct { uint8_t r, g, b; } rgb8_t;
+void led_set_pixel(size_t index, rgb8_t color);
+void led_set_brightness(uint8_t percent);
+void led_flush(void);
+</code></pre><button class="copy-code" type="button" title="Copy code">Copy</button></div>
+<p>For this milestone, do <strong>not</strong> cut the entire pair of 1m strips. Start with a short section.</p>
+<h2 id="test-progression">Test progression</h2>
+<ol>
+<li>Pixel 0 red, pixel 1 green, pixel 2 blue, pixel 3 yellow.</li>
+<li>Change only one pixel per input event.</li>
+<li>Cycle through your intended palette with the rotary.</li>
+<li>Run a modest animation and check for blinking, color corruption, or unusual heat.</li>
+<li>Disconnect power before rewiring; verify behavior again after reassembly.</li>
+</ol>
+<h2 id="trouble-signs">Trouble signs</h2>
+<table>
+<thead>
+<tr>
+  <th>Symptom</th>
+  <th>First thing to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>All pixels dark</td>
+  <td>LED 5 V, GND, input <strong>DIN</strong>, then RMT GPIO</td>
+</tr>
+<tr>
+  <td>Random colors</td>
+  <td>Ground reference, buffer VCC/OE̅, first-data resistor and cable length</td>
+</tr>
+<tr>
+  <td>Only first LED works</td>
+  <td>DOUT/DIN direction, damaged pixel, or data chain break</td>
+</tr>
+<tr>
+  <td>ESP32 resets</td>
+  <td>LED power accidentally routed through board, bad ground, inadequate USB supply</td>
+</tr>
+<tr>
+  <td>Strange color ordering</td>
+  <td>Driver's RGB/GRB byte order; don't assume the LED model's channel order</td>
+</tr>
+</tbody>
+</table>
+<h2 id="done-criteria">Done criteria</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>All four test pixels show four different requested colors.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>Turning the encoder updates a pixel reliably over many turns.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No inadvertent 5 V backfeed to the Nano; data travels only from buffer toward strip.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>You can explain why the buffer uses <strong>5 V supply</strong> to regenerate the <strong>3.3 V signal</strong>.</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>No flicker/reset at your initial, measured low-current test pattern.</li>
+</ul>
+<p><strong>Next:</strong> <a href="03-layout-power.html">Layout and power injection</a>.</p>
+</article><footer class="footer-pager"><a class="adjacent" href="01-input-controls.html"><small>Previous</small><strong>M1 · Input controls</strong></a>
+<a class="adjacent" href="03-layout-power.html"><small>Next</small><strong>M3 · Strip layout &amp; power</strong></a></footer></main><aside class="toc"><div class="toc-label">On this page</div><a class="toc-lv2" href="#hardware-and-wiring">Hardware and wiring</a>
+<a class="toc-lv2" href="#firmware">Firmware</a>
+<a class="toc-lv2" href="#test-progression">Test progression</a>
+<a class="toc-lv2" href="#trouble-signs">Trouble signs</a>
+<a class="toc-lv2" href="#done-criteria">Done criteria</a></aside></div><div class="search-modal" id="search-modal" role="dialog" aria-label="Search chapters"><div class="search-box"><input id="search-input" type="search" placeholder="Search LEDs, mux, callbacks, GPIO..." autocomplete="off" aria-label="Search"/><div class="search-results" id="search-results"></div><div class="search-help"><span>Click a result to open</span><span>ESC to close</span></div></div></div></body></html>
